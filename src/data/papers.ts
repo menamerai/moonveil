@@ -1,33 +1,38 @@
 export interface Paper {
-  num: string;
+  year: string;
   title: string;
-  date: string; // YYYY-MM-DD
-  url: string;
+  venue: string;
+  url?: string;
 }
 
 export const papers: Paper[] = [
   {
-    num: "001",
+    year: "2027",
+    title: "Sycophantic Praise: Evaluating Excessive Praise in Language Models",
+    venue: "ACL Findings (to appear)",
+  },
+  {
+    year: "2026",
     title: "Sycophancy Is Not One Thing: Causal Separation of Sycophantic Behaviors in LLMs",
-    date: "2025-09-25",
+    venue: "EMNLP",
     url: "https://arxiv.org/abs/2509.21305",
   },
   {
-    num: "002",
-    title: "CHEER-Ekman: Fine-grained Embodied Emotion Classification",
-    date: "2025-07-27",
-    url: "https://aclanthology.org/2025.acl-short.88/",
+    year: "2026",
+    title:
+      "Interrogating cognitive and neural group variation in childhood: Examples in adolescent brain cognitive development and Oregon attention-deficit/hyperactivity disorder-1000 cohorts",
+    venue: "J. Psychopathol. Clin. Sci.",
   },
   {
-    num: "003",
+    year: "2025",
     title: "Anatomy of a Feeling: Narrating Embodied Emotions via Large Vision-Language Models",
-    date: "2025-09-23",
+    venue: "EMNLP Findings",
     url: "https://aclanthology.org/2025.findings-emnlp.1276/",
   },
   {
-    num: "004",
-    title: "Objective Matters: Fine-Tuning Objectives Shape Safety, Robustness, and Persona Drift",
-    date: "2026-01-19",
-    url: "https://arxiv.org/abs/2601.12639",
+    year: "2025",
+    title: "CHEER-Ekman: Fine-grained Embodied Emotion Classification",
+    venue: "ACL",
+    url: "https://aclanthology.org/2025.acl-short.88/",
   },
 ];

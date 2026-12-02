@@ -1,65 +1,50 @@
----
-const base = import.meta.env.BASE_URL;
----
-
-<nav>
-  <a href={base} class="nav-id">PAD // PHAN ANH DUONG</a>
-  <div class="nav-links">
-    <a href="https://github.com/menamerai" target="_blank" rel="noopener">GITHUB</a>
-    <a href="https://www.linkedin.com/in/phananhduong/" target="_blank" rel="noopener">LINKEDIN</a>
+<header class="site-header">
+  <span class="site-name">Phan Anh Duong</span>
+  <nav class="nav-links" aria-label="Profiles">
+    <a href="https://github.com/menamerai" target="_blank" rel="noreferrer">GitHub</a>
     <a
       href="https://scholar.google.com/citations?user=LSGBjPoAAAAJ&hl=en"
       target="_blank"
-      rel="noopener">SCHOLAR</a
+      rel="noreferrer">Scholar</a
     >
-  </div>
-</nav>
+    <a href="https://linkedin.com/in/phananhduong" target="_blank" rel="noreferrer">LinkedIn</a>
+  </nav>
+</header>
 
 <style>
-  nav {
-    position: sticky;
-    top: 0;
-    z-index: 200;
+  .site-header {
     display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: space-between;
-    align-items: center;
-    padding: 22px 52px;
-    background: rgba(13, 11, 8, 0.94);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    gap: 10px 24px;
+    max-width: 100%;
+    padding: 24px 0 18px;
+    border-bottom: 1px solid var(--rule);
   }
 
-  .nav-id {
-    font-family: var(--f-mono);
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    color: var(--cream-mid);
-    transition: color 0.2s;
-  }
-  .nav-id:hover {
-    color: var(--cream);
+  .site-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-primary);
+    white-space: nowrap;
   }
 
   .nav-links {
     display: flex;
-    align-items: center;
-    gap: 32px;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 18px;
+    min-width: 0;
   }
 
   .nav-links a {
-    font-family: var(--f-mono);
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    color: var(--cream-dim);
-    transition: color 0.2s;
-  }
-  .nav-links a:hover {
-    color: var(--orange);
-  }
-
-  @media (max-width: 620px) {
-    nav {
-      padding: 18px 24px;
-    }
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    white-space: nowrap;
   }
 </style>
