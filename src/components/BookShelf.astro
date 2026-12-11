@@ -58,17 +58,6 @@ const initialBook = books[0];
     bookUrl: string;
   }
 
-  const FALLBACK_SPINES: [string, string][] = [
-    ["#16130f", "#100e0b"],
-    ["#1a1712", "#13110d"],
-    ["#141311", "#0f0e0c"],
-    ["#1c1813", "#15120e"],
-    ["#151412", "#100f0d"],
-    ["#191611", "#12100c"],
-    ["#13110e", "#0e0c0a"],
-    ["#1a1713", "#13110e"],
-  ];
-
   function hashBookId(id: string): number {
     let h = 2166136261;
     for (let i = 0; i < id.length; i++) {
@@ -93,25 +82,8 @@ const initialBook = books[0];
 
     if (!canvasEl || !leftSpinesEl || !rightSpinesEl) return;
 
-    const spineTones = new Map<string, [string, string]>();
     let activeIndex = 0;
-
-    const renderer = new AsciiCoverRenderer(canvasEl, {
-      onSpineTone: (bookId, bg, edge) => {
-        spineTones.set(bookId, [bg, edge]);
-        const spineBtn = root.querySelector<HTMLElement>(`.book-spine[data-book-id="${bookId}"]`);
-        if (spineBtn) {
-          spineBtn.style.setProperty("--spine-bg", bg);
-          spineBtn.style.setProperty("--spine-edge", edge);
-        }
-      },
-    });
-
-    function getTone(book: ShelfBook): [string, string] {
-      const live = spineTones.get(book.id);
-      if (live) return live;
-      return FALLBACK_SPINES[hashBookId(book.id) % FALLBACK_SPINES.length];
-    }
+    const renderer = new AsciiCoverRenderer(canvasEl);
 
     function wrapIndex(idx: number): number {
       const len = books.length;
@@ -124,15 +96,14 @@ const initialBook = books[0];
       phaseOffset: number
     ): { button: HTMLButtonElement; binding: SpineCanvasBinding } {
       const book = books[bookIndex];
-      const [bg, edge] = getTone(book);
+      const seed = hashBookId(book.id);
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = `book-spine book-spine-${side}`;
       btn.dataset.bookId = book.id;
       btn.dataset.bookIndex = String(bookIndex);
       btn.setAttribute("aria-label", `${book.title} by ${book.author}`);
-      btn.style.setProperty("--spine-bg", bg);
-      btn.style.setProperty("--spine-edge", edge);
 
       const face = document.createElement("span");
       face.className = "spine-face";
@@ -176,7 +147,7 @@ const initialBook = books[0];
 
       return {
         button: btn,
-        binding: { book, faceCanvas, sideCanvas, side, phaseOffset },
+        binding: { bookId: book.id, faceCanvas, sideCanvas, seed, phaseOffset },
       };
     }
 
@@ -224,7 +195,7 @@ const initialBook = books[0];
       renderSpines();
 
       const neighbors: ShelfBook[] = [];
-      for (let d = -3; d <= 3; d++) {
+      for (let d = -2; d <= 2; d++) {
         if (d === 0) continue;
         const nIdx = wrapIndex(activeIndex + d);
         if (nIdx !== activeIndex) neighbors.push(books[nIdx]);
@@ -315,7 +286,6 @@ const initialBook = books[0];
       stageEl.addEventListener("pointercancel", endDrag);
       stageEl.addEventListener("pointerleave", endDrag);
 
-      // Prevent click firing on a spine right after a horizontal drag gesture
       stageEl.addEventListener(
         "click",
         (e) => {
@@ -417,7 +387,6 @@ const initialBook = books[0];
     overflow-wrap: break-word;
   }
 
-  /* Subtle hardcover spine hinge crease like Stripe Press */
   .book-hinge {
     position: absolute;
     top: 0;
@@ -435,7 +404,7 @@ const initialBook = books[0];
     height: 100%;
   }
 
-  /* Dynamically created spines */
+  /* Pure monochrome animated ASCII spines */
   .shelf-section :global(.book-spine) {
     position: relative;
     display: flex;
@@ -462,15 +431,13 @@ const initialBook = books[0];
     justify-content: space-between;
     width: var(--spine-w, 54px);
     height: 100%;
-    padding: 16px 6px 18px;
+    padding: 20px 6px 20px;
     overflow: hidden;
-    background: var(--spine-bg, #13110e);
+    background: #0a0907;
     border: 1px solid rgba(221, 211, 188, 0.14);
     border-radius: 1px;
     box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
-    transition:
-      background-color 380ms ease,
-      border-color 160ms ease;
+    transition: border-color 160ms ease;
   }
 
   .shelf-section :global(.spine-ascii) {
@@ -480,13 +447,13 @@ const initialBook = books[0];
     height: 100%;
     display: block;
     z-index: 0;
-    opacity: 0.74;
+    opacity: 0.78;
     pointer-events: none;
     transition: opacity 160ms ease;
   }
 
   .shelf-section :global(.book-spine:hover .spine-ascii) {
-    opacity: 0.95;
+    opacity: 1;
   }
 
   .shelf-section :global(.spine-scrim) {
@@ -496,9 +463,9 @@ const initialBook = books[0];
     pointer-events: none;
     background: linear-gradient(
       90deg,
-      rgba(10, 9, 7, 0.12) 0%,
-      rgba(10, 9, 7, 0.42) 50%,
-      rgba(10, 9, 7, 0.18) 100%
+      rgba(10, 9, 7, 0.08) 0%,
+      rgba(10, 9, 7, 0.44) 50%,
+      rgba(10, 9, 7, 0.14) 100%
     );
   }
 
@@ -506,17 +473,16 @@ const initialBook = books[0];
     border-color: rgba(221, 211, 188, 0.34);
   }
 
-  /* Angled 3D cover/page side strip giving the Stripe Press depth */
+  /* Angled 3D ASCII page-edge strip */
   .shelf-section :global(.spine-side) {
     position: relative;
     overflow: hidden;
-    width: 15px;
+    width: 14px;
     height: calc(100% - 8px);
     align-self: center;
-    background: var(--spine-edge, #0e0c0a);
-    border-top: 1px solid rgba(221, 211, 188, 0.1);
-    border-bottom: 1px solid rgba(221, 211, 188, 0.1);
-    transition: background-color 380ms ease;
+    background: #0a0907;
+    border-top: 1px solid rgba(221, 211, 188, 0.11);
+    border-bottom: 1px solid rgba(221, 211, 188, 0.11);
   }
 
   .shelf-section :global(.side-ascii) {
@@ -525,13 +491,13 @@ const initialBook = books[0];
     width: 100%;
     height: 100%;
     display: block;
-    opacity: 0.78;
+    opacity: 0.8;
     pointer-events: none;
     transition: opacity 160ms ease;
   }
 
   .shelf-section :global(.book-spine:hover .side-ascii) {
-    opacity: 0.98;
+    opacity: 1;
   }
 
   .shelf-section :global(.book-spine-left .spine-side) {
@@ -553,11 +519,11 @@ const initialBook = books[0];
     font-family: var(--font-mono);
     font-size: 8.5px;
     letter-spacing: 0.05em;
-    color: var(--ink-secondary);
+    color: var(--ink-tertiary);
     text-shadow:
       0 0 8px rgba(10, 9, 7, 0.98),
       0 1px 3px rgba(10, 9, 7, 0.98);
-    max-height: 82px;
+    max-height: 78px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -574,7 +540,7 @@ const initialBook = books[0];
     text-shadow:
       0 0 10px rgba(10, 9, 7, 0.98),
       0 1px 4px rgba(10, 9, 7, 0.98);
-    max-height: 215px;
+    max-height: 210px;
     margin: auto 0;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -596,11 +562,11 @@ const initialBook = books[0];
 
     .shelf-section :global(.spine-title) {
       font-size: 12px;
-      max-height: 170px;
+      max-height: 165px;
     }
 
     .shelf-section :global(.spine-author) {
-      max-height: 62px;
+      max-height: 58px;
       font-size: 7.5px;
     }
   }

@@ -10,18 +10,13 @@ export interface SampledCover {
   cols: number;
   rows: number;
   lum: Float32Array;
-  r: Uint8Array;
-  g: Uint8Array;
-  b: Uint8Array;
-  spineBg: string;
-  spineEdge: string;
 }
 
 export interface SpineCanvasBinding {
-  book: AsciiBookInput;
+  bookId: string;
   faceCanvas: HTMLCanvasElement;
   sideCanvas: HTMLCanvasElement;
-  side: "left" | "right";
+  seed: number;
   phaseOffset: number;
 }
 
@@ -38,10 +33,11 @@ interface ResolvedSpineSlot {
 
 const COLS = 48;
 const ROWS = 50;
-const SPINE_FACE_COLS = 11;
+const SPINE_FACE_COLS = 10;
 const SPINE_SIDE_COLS = 4;
 const SPINE_ROWS = 48;
 const RAMP = " .,:;-~=+*#%@";
+const SPINE_RAMP = " .,:;-~=+";
 const DECODE_DURATION_MS = 520;
 const FRAME_INTERVAL_MS = 38;
 
@@ -93,36 +89,10 @@ function sampleImageToGrid(img: HTMLImageElement): SampledCover {
 
   const total = COLS * ROWS;
   const rawLum = new Float32Array(total);
-  const rArr = new Uint8Array(total);
-  const gArr = new Uint8Array(total);
-  const bArr = new Uint8Array(total);
-
-  let tintR = 0;
-  let tintG = 0;
-  let tintB = 0;
-  let tintWeight = 0;
 
   for (let i = 0; i < total; i++) {
     const p = i * 4;
-    const r = data[p];
-    const g = data[p + 1];
-    const b = data[p + 2];
-    rArr[i] = r;
-    gArr[i] = g;
-    bArr[i] = b;
-
-    const l = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-    rawLum[i] = l;
-
-    // Weight chromatic midtones to extract a subtle binding color for the spine
-    const maxC = Math.max(r, g, b);
-    const minC = Math.min(r, g, b);
-    const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
-    const w = 0.25 + sat * 1.4;
-    tintR += r * w;
-    tintG += g * w;
-    tintB += b * w;
-    tintWeight += w;
+    rawLum[i] = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
   }
 
   // Percentile contrast normalization so every cover stays crisp and recognizable
@@ -165,33 +135,10 @@ function sampleImageToGrid(img: HTMLImageElement): SampledCover {
     }
   }
 
-  // Blend extracted cover hue gently into the site's dark obsidian base (#15120e)
-  const avgR = tintWeight > 0 ? tintR / tintWeight : 36;
-  const avgG = tintWeight > 0 ? tintG / tintWeight : 32;
-  const avgB = tintWeight > 0 ? tintB / tintWeight : 26;
-
-  const baseR = 17;
-  const baseG = 15;
-  const baseB = 12;
-  const mix = 0.12;
-
-  const sr = Math.round(clamp(baseR * (1 - mix) + avgR * mix, 13, 38));
-  const sg = Math.round(clamp(baseG * (1 - mix) + avgG * mix, 11, 35));
-  const sb = Math.round(clamp(baseB * (1 - mix) + avgB * mix, 9, 32));
-
-  const er = Math.round(clamp(sr * 0.72, 9, 28));
-  const eg = Math.round(clamp(sg * 0.72, 8, 26));
-  const eb = Math.round(clamp(sb * 0.72, 7, 24));
-
   return {
     cols: COLS,
     rows: ROWS,
     lum: sharpLum,
-    r: rArr,
-    g: gArr,
-    b: bArr,
-    spineBg: `rgb(${sr}, ${sg}, ${sb})`,
-    spineEdge: `rgb(${er}, ${eg}, ${eb})`,
   };
 }
 
@@ -224,7 +171,7 @@ export function preloadCoverSample(book: AsciiBookInput): Promise<SampledCover |
 }
 
 function computeGlyphColor(val: number, alphaScale: number, highlightBoost = 0): string {
-  const alpha = clamp((0.16 + val * 0.84) * alphaScale + highlightBoost, 0.1, 1);
+  const alpha = clamp((0.16 + val * 0.84) * alphaScale + highlightBoost, 0.08, 1);
   if (highlightBoost > 0) {
     return `rgba(236, 228, 210, ${alpha.toFixed(2)})`;
   }
@@ -247,17 +194,12 @@ export class AsciiCoverRenderer {
   private width = 0;
   private height = 0;
   private dpr = 1;
-  private onSpineTone?: (bookId: string, bg: string, edge: string) => void;
 
-  constructor(
-    canvas: HTMLCanvasElement,
-    options?: { onSpineTone?: (bookId: string, bg: string, edge: string) => void }
-  ) {
+  constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("Canvas 2D context unavailable");
     this.ctx = ctx;
-    this.onSpineTone = options?.onSpineTone;
     this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     this.resize();
@@ -357,25 +299,6 @@ export class AsciiCoverRenderer {
     }
     this.spineSlots = resolved;
     this.resizeSpines();
-
-    for (const slot of this.spineSlots) {
-      const book = slot.binding.book;
-      const cached = sampleCache.get(book.id);
-      if (cached) {
-        if (this.onSpineTone) {
-          this.onSpineTone(book.id, cached.spineBg, cached.spineEdge);
-        }
-      } else {
-        preloadCoverSample(book).then((sampled) => {
-          if (!sampled) return;
-          if (this.onSpineTone) {
-            this.onSpineTone(book.id, sampled.spineBg, sampled.spineEdge);
-          }
-          this.drawAll(performance.now());
-        });
-      }
-    }
-
     this.drawAll(performance.now());
     this.ensureLoop();
   }
@@ -386,16 +309,10 @@ export class AsciiCoverRenderer {
 
     const cached = sampleCache.get(book.id) ?? null;
     this.currentSample = cached;
-    if (cached && this.onSpineTone) {
-      this.onSpineTone(book.id, cached.spineBg, cached.spineEdge);
-    }
 
     if (!cached) {
       preloadCoverSample(book).then((sampled) => {
         if (!sampled) return;
-        if (this.onSpineTone) {
-          this.onSpineTone(book.id, sampled.spineBg, sampled.spineEdge);
-        }
         if (this.currentBook?.id === book.id) {
           this.currentSample = sampled;
           this.decodeStart = performance.now();
@@ -406,11 +323,7 @@ export class AsciiCoverRenderer {
     }
 
     for (const neighbor of neighbors) {
-      preloadCoverSample(neighbor).then((sampled) => {
-        if (sampled && this.onSpineTone) {
-          this.onSpineTone(neighbor.id, sampled.spineBg, sampled.spineEdge);
-        }
-      });
+      preloadCoverSample(neighbor);
     }
 
     this.drawAll(performance.now());
@@ -582,18 +495,14 @@ export class AsciiCoverRenderer {
     ctx.restore();
   }
 
-  private drawSpineSlice(
+  private drawProceduralSpineFace(
     ctx: CanvasRenderingContext2D,
     w: number,
     h: number,
     dpr: number,
-    sample: SampledCover | null,
-    gridCols: number,
-    srcStartCol: number,
-    srcEndCol: number,
-    t: number,
+    seed: number,
     phaseOffset: number,
-    alphaScale: number
+    t: number
   ): void {
     if (w < 4 || h < 10) return;
 
@@ -601,64 +510,103 @@ export class AsciiCoverRenderer {
     ctx.scale(dpr, dpr);
     ctx.clearRect(0, 0, w, h);
 
-    const padX = gridCols <= 4 ? 1 : 3;
+    const padX = 3;
     const padY = 6;
     const innerW = Math.max(w - padX * 2, 2);
     const innerH = Math.max(h - padY * 2, 10);
-    const cellW = innerW / gridCols;
+    const cellW = innerW / SPINE_FACE_COLS;
     const cellH = innerH / SPINE_ROWS;
-    const fontSize = Math.max(5.5, Math.min(cellH * 0.96, cellW * 1.65));
+    const fontSize = Math.max(5.5, Math.min(cellH * 0.94, cellW * 1.55));
 
     ctx.font = `500 ${fontSize}px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
-    if (!sample) {
-      // Subtle animated stipple while cover image loads
-      for (let y = 0; y < SPINE_ROWS; y += 2) {
-        const py = padY + (y + 0.5) * cellH;
-        for (let x = 0; x < gridCols; x += 2) {
-          const wave = Math.sin(x * 0.5 + y * 0.25 + t * 1.4 + phaseOffset);
-          if (wave > 0.2) {
-            ctx.fillStyle = `rgba(221, 211, 188, ${(0.08 + wave * 0.12).toFixed(2)})`;
-            ctx.fillText(wave > 0.7 ? ":" : ".", padX + (x + 0.5) * cellW, py);
-          }
-        }
-      }
-      ctx.restore();
-      return;
-    }
-
-    const rampMax = RAMP.length - 1;
-    const srcSpan = Math.max(srcEndCol - srcStartCol, 1);
+    // Unique per-book wave frequencies & ornamental headband rows
+    const freqX = 0.42 + (seed % 7) * 0.07;
+    const freqY = 0.16 + ((seed >>> 3) % 5) * 0.035;
+    const tilt = ((seed >>> 6) % 2 === 0 ? 1 : -1) * (0.08 + ((seed >>> 7) % 4) * 0.03);
+    const bandTop = 2 + (seed % 2);
+    const bandBot = SPINE_ROWS - 3 - ((seed >>> 2) % 2);
+    const rampMax = SPINE_RAMP.length - 1;
 
     for (let y = 0; y < SPINE_ROWS; y++) {
       const py = padY + (y + 0.5) * cellH;
-      const srcY = Math.min(sample.rows - 1, Math.floor((y / SPINE_ROWS) * sample.rows));
+      const isBand = y === bandTop || y === bandBot;
 
-      for (let x = 0; x < gridCols; x++) {
+      for (let x = 0; x < SPINE_FACE_COLS; x++) {
         const px = padX + (x + 0.5) * cellW;
-        const srcX = Math.min(
-          sample.cols - 1,
-          srcStartCol + Math.floor(((x + 0.5) / gridCols) * srcSpan)
-        );
-        const idx = srcY * sample.cols + srcX;
-        const base = sample.lum[idx];
+        const isCorner = isBand && (x === 0 || x === SPINE_FACE_COLS - 1);
 
-        let val = base;
-        if (!this.reducedMotion && base > 0.08) {
-          const wave =
-            Math.sin(srcX * 0.22 + t * 1.05 + phaseOffset) *
-              Math.cos(srcY * 0.16 - t * 0.72 + phaseOffset * 0.5) +
-            0.35 * Math.sin((srcX + srcY) * 0.12 - t * 0.5);
-          val = clamp(base + wave * 0.055, 0, 1);
+        if (isCorner) {
+          ctx.fillStyle = "rgba(221, 211, 188, 0.34)";
+          ctx.fillText("+", px, py);
+          continue;
         }
 
-        const charIndex = Math.round(val * rampMax);
+        if (isBand) {
+          ctx.fillStyle = "rgba(221, 211, 188, 0.24)";
+          ctx.fillText("-", px, py);
+          continue;
+        }
+
+        // Subtle organic monochrome ASCII weave drifting smoothly across the spine
+        const wave =
+          Math.sin(x * freqX + y * tilt + t * 0.9 + phaseOffset) *
+            Math.cos(y * freqY - t * 0.65 + phaseOffset * 0.5) +
+          0.45 * Math.sin((x - y * 0.35) * 0.38 + t * 0.5 + seed * 0.13);
+
+        const norm = clamp((wave + 1.45) / 2.9, 0, 1);
+        // Keep interior airy so the spine feels like fine ASCII etching without cluttering title text
+        const shaped = Math.pow(norm, 1.85);
+        const charIndex = Math.round(shaped * rampMax);
         if (charIndex <= 0) continue;
 
-        ctx.fillStyle = computeGlyphColor(val, alphaScale);
-        ctx.fillText(RAMP[charIndex], px, py);
+        const alpha = 0.1 + shaped * 0.34;
+        ctx.fillStyle = `rgba(221, 211, 188, ${alpha.toFixed(2)})`;
+        ctx.fillText(SPINE_RAMP[charIndex], px, py);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  private drawProceduralSpineSide(
+    ctx: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+    dpr: number,
+    seed: number,
+    phaseOffset: number,
+    t: number
+  ): void {
+    if (w < 4 || h < 10) return;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const padX = 1;
+    const padY = 6;
+    const innerW = Math.max(w - padX * 2, 2);
+    const innerH = Math.max(h - padY * 2, 10);
+    const cellW = innerW / SPINE_SIDE_COLS;
+    const cellH = innerH / SPINE_ROWS;
+    const fontSize = Math.max(5.5, Math.min(cellH * 0.92, cellW * 1.6));
+
+    ctx.font = `500 ${fontSize}px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    for (let y = 0; y < SPINE_ROWS; y++) {
+      const py = padY + (y + 0.5) * cellH;
+      for (let x = 0; x < SPINE_SIDE_COLS; x++) {
+        const px = padX + (x + 0.5) * cellW;
+        const wave = Math.sin(y * 0.22 - t * 0.8 + x * 0.9 + phaseOffset + seed * 0.1);
+        const ch = x % 2 === 0 ? (wave > 0.2 ? "|" : ":") : wave > 0.35 ? ":" : ".";
+        const alpha = 0.12 + (wave + 1) * 0.5 * 0.22;
+        ctx.fillStyle = `rgba(221, 211, 188, ${alpha.toFixed(2)})`;
+        ctx.fillText(ch, px, py);
       }
     }
 
@@ -674,36 +622,26 @@ export class AsciiCoverRenderer {
       if (slot.faceW < 4 || slot.sideW < 4) {
         this.resizeSpines();
       }
-      const sample = sampleCache.get(slot.binding.book.id) ?? null;
-      const { side, phaseOffset } = slot.binding;
+      const { seed, phaseOffset } = slot.binding;
 
-      // Spine face displays center artwork of the cover; angled 3D side wraps the adjacent cover edge
-      this.drawSpineSlice(
+      this.drawProceduralSpineFace(
         slot.faceCtx,
         slot.faceW,
         slot.faceH,
         slot.dpr,
-        sample,
-        SPINE_FACE_COLS,
-        12,
-        36,
-        t,
+        seed,
         phaseOffset,
-        0.72
+        t
       );
 
-      this.drawSpineSlice(
+      this.drawProceduralSpineSide(
         slot.sideCtx,
         slot.sideW,
         slot.sideH,
         slot.dpr,
-        sample,
-        SPINE_SIDE_COLS,
-        side === "left" ? 36 : 2,
-        side === "left" ? 47 : 13,
-        t,
-        phaseOffset + 0.35,
-        0.82
+        seed,
+        phaseOffset + 0.4,
+        t
       );
     }
   }

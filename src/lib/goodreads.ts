@@ -12,16 +12,23 @@ export interface Book {
 }
 
 export interface LibraryData {
-  handle: string;
-  profileUrl: string;
   syncedAt: string;
   reading: Book[];
   read: Book[];
 }
 
-const GOODREADS_USER_ID = "108166249";
-const GOODREADS_HANDLE = "108166249-rai";
 const FETCH_TIMEOUT_MS = 8000;
+
+function resolveGoodreadsUserId(): string | null {
+  const raw =
+    process.env.GOODREADS_USER_ID ||
+    import.meta.env.GOODREADS_USER_ID ||
+    process.env.GOODREADS_HANDLE ||
+    import.meta.env.GOODREADS_HANDLE ||
+    "";
+  const match = raw.trim().match(/^(\d+)/);
+  return match ? match[1] : null;
+}
 
 function decodeEntities(input: string): string {
   return input
@@ -98,13 +105,14 @@ function parseWidgetResponse(raw: string): Book[] {
 }
 
 async function fetchShelf(
+  userId: string,
   shelf: string,
   sort: string,
   numBooks: number,
   widgetId: number
 ): Promise<Book[]> {
   const url =
-    `https://www.goodreads.com/review/custom_widget/${GOODREADS_USER_ID}.${shelf.replace(/-/g, "_")}` +
+    `https://www.goodreads.com/review/custom_widget/${userId}.${shelf.replace(/-/g, "_")}` +
     `?cover_position=left&cover_size=medium&num_books=${numBooks}&order=d` +
     `&shelf=${encodeURIComponent(shelf)}&show_author=1&show_cover=1&show_rating=1` +
     `&show_review=0&show_tags=0&show_title=1&sort=${sort}&widget_id=${widgetId}`;
@@ -131,17 +139,20 @@ async function fetchShelf(
 
 export async function fetchGoodreadsLibrary(): Promise<LibraryData> {
   const fallback = snapshot as LibraryData;
+  const userId = resolveGoodreadsUserId();
+
+  if (!userId) {
+    return fallback;
+  }
 
   try {
     const [reading, read] = await Promise.all([
-      fetchShelf("currently-reading", "date_added", 50, 201),
-      fetchShelf("read", "date_read", 200, 202),
+      fetchShelf(userId, "currently-reading", "date_added", 50, 201),
+      fetchShelf(userId, "read", "date_read", 200, 202),
     ]);
 
     if (reading.length > 0 || read.length > 0) {
       return {
-        handle: GOODREADS_HANDLE,
-        profileUrl: `https://www.goodreads.com/user/show/${GOODREADS_HANDLE}`,
         syncedAt: new Date().toISOString(),
         reading: reading.length > 0 ? reading : fallback.reading,
         read: read.length > 0 ? read : fallback.read,

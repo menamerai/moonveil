@@ -6,8 +6,17 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const OUTPUT_PATH = path.join(ROOT, "src", "data", "goodreads-snapshot.json");
 
-const GOODREADS_USER_ID = "108166249";
-const GOODREADS_HANDLE = "108166249-rai";
+try {
+  process.loadEnvFile(path.join(ROOT, ".env"));
+} catch {
+  // No local .env file
+}
+
+function resolveGoodreadsUserId() {
+  const raw = process.env.GOODREADS_USER_ID || process.env.GOODREADS_HANDLE || "";
+  const match = raw.trim().match(/^(\d+)/);
+  return match ? match[1] : null;
+}
 
 function decodeEntities(input) {
   return input
@@ -83,9 +92,9 @@ function parseWidgetResponse(raw) {
   return books;
 }
 
-async function fetchShelf(shelf, sort, numBooks, widgetId) {
+async function fetchShelf(userId, shelf, sort, numBooks, widgetId) {
   const url =
-    `https://www.goodreads.com/review/custom_widget/${GOODREADS_USER_ID}.${shelf.replace(/-/g, "_")}` +
+    `https://www.goodreads.com/review/custom_widget/${userId}.${shelf.replace(/-/g, "_")}` +
     `?cover_position=left&cover_size=medium&num_books=${numBooks}&order=d` +
     `&shelf=${encodeURIComponent(shelf)}&show_author=1&show_cover=1&show_rating=1` +
     `&show_review=0&show_tags=0&show_title=1&sort=${sort}&widget_id=${widgetId}`;
@@ -105,9 +114,15 @@ async function fetchShelf(shelf, sort, numBooks, widgetId) {
 }
 
 async function main() {
+  const userId = resolveGoodreadsUserId();
+  if (!userId) {
+    console.error("Missing GOODREADS_USER_ID (or GOODREADS_HANDLE) environment variable.");
+    process.exit(1);
+  }
+
   const [reading, read] = await Promise.all([
-    fetchShelf("currently-reading", "date_added", 50, 201),
-    fetchShelf("read", "date_read", 200, 202),
+    fetchShelf(userId, "currently-reading", "date_added", 50, 201),
+    fetchShelf(userId, "read", "date_read", 200, 202),
   ]);
 
   if (reading.length === 0 && read.length === 0) {
@@ -115,8 +130,6 @@ async function main() {
   }
 
   const snapshot = {
-    handle: GOODREADS_HANDLE,
-    profileUrl: `https://www.goodreads.com/user/show/${GOODREADS_HANDLE}`,
     syncedAt: new Date().toISOString(),
     reading,
     read,
@@ -124,7 +137,7 @@ async function main() {
 
   fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(snapshot, null, 2)}\n`, "utf8");
   console.log(
-    `Synced Goodreads (${GOODREADS_HANDLE}): ${reading.length} currently reading, ${read.length} read -> ${path.relative(ROOT, OUTPUT_PATH)}`
+    `Synced Goodreads: ${reading.length} currently reading, ${read.length} read -> ${path.relative(ROOT, OUTPUT_PATH)}`
   );
 }
 
