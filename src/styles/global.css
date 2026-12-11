@@ -2,56 +2,40 @@
 *::before,
 *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 :root {
   --bg: #0d0b08;
-  --bg-card: #121009;
-  --bg-code: #0a0908;
-  --cream: #ddd3bc;
-  --cream-mid: #9a9080;
-  --cream-dim: #46423a;
-  --orange: #c75e26;
-  --orange-glow: rgba(199, 94, 38, 0.12);
-  --blue: #5aa3bc;
-  --blue-glow: rgba(90, 163, 188, 0.1);
-  --border: #1e1c16;
-  --border-mid: #2a2720;
+  --ink-primary: #ddd3bc;
+  --ink-secondary: #9a9080;
+  --ink-tertiary: #766e61;
+  --rule: rgba(221, 211, 188, 0.12);
+  --row-hover: rgba(221, 211, 188, 0.035);
 
-  --f-display: "Barlow Condensed", sans-serif;
-  --f-mono: "Space Mono", monospace;
-  --f-body: "Crimson Pro", serif;
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    monospace;
 }
 
 html {
-  scroll-behavior: smooth;
+  color-scheme: dark;
+  background: var(--bg);
 }
 
 body {
-  background: var(--bg);
-  color: var(--cream);
-  font-family: var(--f-body);
-  font-size: 17px;
-  line-height: 1.7;
+  margin: 0;
   min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle scan-line film grain */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent 0px,
-    transparent 3px,
-    rgba(0, 0, 0, 0.025) 3px,
-    rgba(0, 0, 0, 0.025) 4px
-  );
-  pointer-events: none;
-  z-index: 9999;
+h1,
+p {
+  margin: 0;
 }
 
 a {
