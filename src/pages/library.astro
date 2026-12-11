@@ -1,0 +1,65 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import BookShelf from "../components/BookShelf.astro";
+import { fetchGoodreadsLibrary } from "../lib/goodreads";
+
+const library = await fetchGoodreadsLibrary();
+---
+
+<BaseLayout title="Library — Phan Anh Duong" description="Books I'm reading and have read.">
+  <div class="page">
+    <div class="column">
+      <Nav />
+      <header class="hero">
+        <h1>Library</h1>
+        <p>Books I'm reading and have read.</p>
+      </header>
+    </div>
+
+    <main>
+      <BookShelf id="reading" label="Currently Reading" books={library.reading} />
+      <BookShelf id="read" label="Read" books={library.read} />
+    </main>
+
+    <div class="column">
+      <Footer />
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    padding-bottom: 36px;
+  }
+
+  .column {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-width: 0;
+  }
+
+  .hero {
+    padding: 32px 0 26px;
+  }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 42px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    color: var(--ink-primary);
+  }
+
+  .hero p {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+</style>

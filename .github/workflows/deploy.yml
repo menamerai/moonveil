@@ -22,6 +22,9 @@ jobs:
         uses: actions/checkout@v6
       - name: Install, build, and upload site
         uses: withastro/action@v6
+        env:
+          GOODREADS_USER_ID: ${{ secrets.GOODREADS_USER_ID }}
+          GOODREADS_HANDLE: ${{ secrets.GOODREADS_HANDLE }}
         # Astro action auto-detects yarn from yarn.lock
 
   deploy:

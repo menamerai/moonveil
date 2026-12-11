@@ -1,0 +1,909 @@
+{
+  "syncedAt": "2026-12-11T19:59:19.204Z",
+  "reading": [
+    {
+      "id": "36454667",
+      "title": "Empire of Silence",
+      "series": "The Sun Eater, #1",
+      "author": "Christopher Ruocchio",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1523897945l/36454667._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1523897945l/36454667.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/36454667"
+    },
+    {
+      "id": "220772908",
+      "title": "The Gate of the Feral Gods",
+      "series": "Dungeon Crawler Carl, #4",
+      "author": "Matt Dinniman",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734098514l/220772908._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734098514l/220772908.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/220772908"
+    },
+    {
+      "id": "7805",
+      "title": "Pale Fire",
+      "author": "Vladimir Nabokov",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388155863l/7805._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1388155863l/7805.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/7805"
+    },
+    {
+      "id": "10644930",
+      "title": "11/22/63",
+      "author": "Stephen King",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327876792l/10644930._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327876792l/10644930.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/10644930"
+    },
+    {
+      "id": "49455",
+      "title": "Notes from Underground",
+      "author": "Fyodor Dostoevsky",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657562670l/49455._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1657562670l/49455.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/49455"
+    }
+  ],
+  "read": [
+    {
+      "id": "59661342",
+      "title": "Mother of Learning: ARC 1",
+      "author": "Domagoj Kurmaić",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1637439779l/59661342._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1637439779l/59661342.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/59661342"
+    },
+    {
+      "id": "35023786",
+      "title": "Blackflame",
+      "series": "Cradle, #3",
+      "author": "Will Wight",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654570987l/35023786._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654570987l/35023786.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/35023786"
+    },
+    {
+      "id": "46326",
+      "title": "The Eye",
+      "author": "Vladimir Nabokov",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1367193612l/46326._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1367193612l/46326.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/46326"
+    },
+    {
+      "id": "30558257",
+      "title": "Unsouled",
+      "series": "Cradle, #1",
+      "author": "Will Wight",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654571019l/30558257._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654571019l/30558257.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/30558257"
+    },
+    {
+      "id": "32283608",
+      "title": "Soulsmith",
+      "series": "Cradle, #2",
+      "author": "Will Wight",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654571001l/32283608._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654571001l/32283608.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/32283608"
+    },
+    {
+      "id": "18386",
+      "title": "The Death of Ivan Ilych",
+      "author": "Leo Tolstoy",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663546974l/18386._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1663546974l/18386.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/18386"
+    },
+    {
+      "id": "15961655",
+      "title": "Em sẽ đến cùng cơn mưa",
+      "author": "Takuji Ichikawa",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630507247l/15961655._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630507247l/15961655.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/15961655"
+    },
+    {
+      "id": "56616095",
+      "title": "The Bell Jar",
+      "author": "Sylvia Plath",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1668645154l/56616095._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1668645154l/56616095.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/56616095"
+    },
+    {
+      "id": "11",
+      "title": "The Hitchhiker's Guide to the Galaxy",
+      "series": "The Hitchhiker's Guide to the Galaxy, #1",
+      "author": "Douglas Adams",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1531891848l/11._SY160_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1531891848l/11.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/11"
+    },
+    {
+      "id": "1772910",
+      "title": "White Nights",
+      "author": "Fyodor Dostoevsky",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1450699039l/1772910._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1450699039l/1772910.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/1772910"
+    },
+    {
+      "id": "211721809",
+      "title": "The Dungeon Anarchist's Cookbook",
+      "series": "Dungeon Crawler Carl, #3",
+      "author": "Matt Dinniman",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719949594l/211721809._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719949594l/211721809.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/211721809"
+    },
+    {
+      "id": "95558",
+      "title": "Solaris",
+      "author": "Stanisław Lem",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1498631519l/95558._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1498631519l/95558.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/95558"
+    },
+    {
+      "id": "48484",
+      "title": "Blindsight",
+      "series": "Firefall, #1",
+      "author": "Peter Watts",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924412l/48484._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1386924412l/48484.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/48484"
+    },
+    {
+      "id": "213870084",
+      "title": "One Day, Everyone Will Have Always Been Against This",
+      "author": "Omar El Akkad",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1764097849l/213870084._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1764097849l/213870084.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/213870084"
+    },
+    {
+      "id": "15839976",
+      "title": "Red Rising",
+      "series": "Red Rising Saga, #1",
+      "author": "Pierce Brown",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1461354651l/15839976._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1461354651l/15839976.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/15839976"
+    },
+    {
+      "id": "16244663",
+      "title": "The Willful Princess and the Piebald Prince",
+      "author": "Robin Hobb",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1545295855l/16244663._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1545295855l/16244663.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/16244663"
+    },
+    {
+      "id": "33396914",
+      "title": "Assassin's Quest",
+      "series": "Farseer Trilogy, #3",
+      "author": "Robin Hobb",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1481883253l/33396914._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1481883253l/33396914.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/33396914"
+    },
+    {
+      "id": "13642",
+      "title": "A Wizard of Earthsea",
+      "author": "Ursula K. Le Guin",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1353424536l/13642._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1353424536l/13642.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/13642"
+    },
+    {
+      "id": "24885533",
+      "title": "The Paper Menagerie and Other Stories",
+      "author": "Ken Liu",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1511290092l/24885533._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1511290092l/24885533.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/24885533"
+    },
+    {
+      "id": "211721806",
+      "title": "Dungeon Crawler Carl",
+      "series": "Dungeon Crawler Carl, #1",
+      "author": "Matt Dinniman",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715780755l/211721806._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1715780755l/211721806.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/211721806"
+    },
+    {
+      "id": "212174157",
+      "title": "The Raven Scholar",
+      "series": "Eternal Path Trilogy, #1",
+      "author": "Antonia Hodgson",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1744300189l/212174157._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1744300189l/212174157.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/212174157"
+    },
+    {
+      "id": "25300956",
+      "title": "Royal Assassin",
+      "series": "Farseer Trilogy, #2",
+      "author": "Robin Hobb",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1428234219l/25300956._SY160_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1428234219l/25300956.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/25300956"
+    },
+    {
+      "id": "247294908",
+      "title": "The Poet Empress",
+      "author": "Shen Tao",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777149543l/247294908._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777149543l/247294908.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/247294908"
+    },
+    {
+      "id": "25561888",
+      "title": "The Decagon House Murders",
+      "series": "House Murders, #1",
+      "author": "Yukito Ayatsuji",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1433081507l/25561888._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1433081507l/25561888.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/25561888"
+    },
+    {
+      "id": "77197",
+      "title": "Assassin's Apprentice",
+      "series": "Farseer Trilogy, #1",
+      "author": "Robin Hobb",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673728072l/77197._SY160_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673728072l/77197.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/77197"
+    },
+    {
+      "id": "195790755",
+      "title": "The Silverblood Promise",
+      "series": "The Last Legacy, #1",
+      "author": "James Logan",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1706280435l/195790755._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1706280435l/195790755.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/195790755"
+    },
+    {
+      "id": "247527532",
+      "title": "Strange Buildings",
+      "series": "The Strange Series, #3",
+      "author": "Uketsu",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1770114697l/247527532._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1770114697l/247527532.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/247527532"
+    },
+    {
+      "id": "49552",
+      "title": "The Stranger",
+      "author": "Albert Camus",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738704267l/49552._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738704267l/49552.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/49552"
+    },
+    {
+      "id": "216670080",
+      "title": "Strange Pictures",
+      "series": "The Strange Series, #1",
+      "author": "Uketsu",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1728787087l/216670080._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1728787087l/216670080.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/216670080"
+    },
+    {
+      "id": "7003187",
+      "title": "Cánh Đồng Bất Tận",
+      "author": "Nguyễn Ngọc Tư",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1301137559l/7003187._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1301137559l/7003187.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/7003187"
+    },
+    {
+      "id": "41886271",
+      "title": "The Sword of Kaigen",
+      "author": "M.L. Wang",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1790458675l/41886271._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1790458675l/41886271.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/41886271"
+    },
+    {
+      "id": "210300489",
+      "title": "Isles of the Emberdark",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1775085457l/210300489._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1775085457l/210300489.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/210300489"
+    },
+    {
+      "id": "213618143",
+      "title": "A Drop of Corruption",
+      "series": "Ana and Din Mysteries, #2",
+      "author": "Robert Jackson Bennett",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723703506l/213618143._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1723703506l/213618143.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/213618143"
+    },
+    {
+      "id": "150247395",
+      "title": "The Tainted Cup",
+      "series": "Ana and Din Mysteries, #1",
+      "author": "Robert Jackson Bennett",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735662086l/150247395._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1735662086l/150247395.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/150247395"
+    },
+    {
+      "id": "60531416",
+      "title": "Yumi and the Nightmare Painter",
+      "series": "Hoid's Travails, #2",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689135481l/60531416._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1689135481l/60531416.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/60531416"
+    },
+    {
+      "id": "203578847",
+      "title": "Wind and Truth",
+      "series": "The Stormlight Archive, #5",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1724944713l/203578847._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1724944713l/203578847.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/203578847"
+    },
+    {
+      "id": "23947089",
+      "title": "The Lost Metal",
+      "series": "Mistborn, #7",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1653582537l/23947089._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1653582537l/23947089.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/23947089"
+    },
+    {
+      "id": "144405196",
+      "title": "The Worlds I See: Curiosity, Exploration, and Discovery at the Dawn of AI",
+      "author": "Fei-Fei Li",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1682738725l/144405196._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1682738725l/144405196.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/144405196"
+    },
+    {
+      "id": "34002132",
+      "title": "Oathbringer",
+      "series": "The Stormlight Archive, #3",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654573897l/34002132._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1654573897l/34002132.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/34002132"
+    },
+    {
+      "id": "40740914",
+      "title": "If Cats Disappeared from the World",
+      "author": "Genki Kawamura",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1542377525l/40740914._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1542377525l/40740914.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/40740914"
+    },
+    {
+      "id": "62686859",
+      "title": "Notes on Complexity: A Scientific Theory of Connection, Consciousness, and Being",
+      "author": "Neil Theise",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673876917l/62686859._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673876917l/62686859.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/62686859"
+    },
+    {
+      "id": "28921",
+      "title": "The Remains of the Day",
+      "author": "Kazuo Ishiguro",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327128714l/28921._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1327128714l/28921.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/28921"
+    },
+    {
+      "id": "50489349",
+      "title": "The Alignment Problem: Machine Learning and Human Values",
+      "author": "Brian Christian",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1598630749l/50489349._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1598630749l/50489349.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/50489349"
+    },
+    {
+      "id": "186074",
+      "title": "The Name of the Wind",
+      "series": "The Kingkiller Chronicle, #1",
+      "author": "Patrick Rothfuss",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1704917687l/186074._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1704917687l/186074.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/186074"
+    },
+    {
+      "id": "4069",
+      "title": "Man's Search for Meaning",
+      "author": "Viktor E. Frankl",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1535419394l/4069._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1535419394l/4069.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/4069"
+    },
+    {
+      "id": "25899336",
+      "title": "When Breath Becomes Air",
+      "author": "Paul Kalanithi",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492677644l/25899336._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492677644l/25899336.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/25899336"
+    },
+    {
+      "id": "7235533",
+      "title": "The Way of Kings",
+      "series": "The Stormlight Archive, #1",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659905828l/7235533._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659905828l/7235533.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/7235533"
+    },
+    {
+      "id": "9557",
+      "title": "Sputnik Sweetheart",
+      "author": "Haruki Murakami",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1508082438l/9557._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1508082438l/9557.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/9557"
+    },
+    {
+      "id": "68428",
+      "title": "Mistborn: The Final Empire",
+      "series": "Mistborn, #1",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1617768316l/68428._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1617768316l/68428.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/68428"
+    },
+    {
+      "id": "99561",
+      "title": "Looking for Alaska",
+      "author": "John Green",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1652042180l/99561._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1652042180l/99561.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/99561"
+    },
+    {
+      "id": "1268479",
+      "title": "Warbreaker",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1240256182l/1268479._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1240256182l/1268479.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/1268479"
+    },
+    {
+      "id": "9216051",
+      "title": "Lolita",
+      "author": "Vladimir Nabokov",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590093359l/9216051._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1590093359l/9216051.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/9216051"
+    },
+    {
+      "id": "68429",
+      "title": "The Well of Ascension",
+      "series": "Mistborn, #2",
+      "author": "Brandon Sanderson",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1619538925l/68429._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1619538925l/68429.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/68429"
+    },
+    {
+      "id": "51985",
+      "title": "Existentialism is a Humanism",
+      "author": "Jean-Paul Sartre",
+      "rating": 0,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328870158l/51985._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1328870158l/51985.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/51985"
+    },
+    {
+      "id": "5",
+      "title": "Harry Potter and the Prisoner of Azkaban",
+      "series": "Harry Potter, #3",
+      "author": "J.K. Rowling",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630547330l/5._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1630547330l/5.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/5"
+    },
+    {
+      "id": "2767793",
+      "title": "The Hero of Ages",
+      "series": "Mistborn, #3",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1628563911l/2767793._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1628563911l/2767793.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/2767793"
+    },
+    {
+      "id": "68427",
+      "title": "Elantris",
+      "series": "Elantris, #1",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1475740953l/68427._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1475740953l/68427.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/68427"
+    },
+    {
+      "id": "11297",
+      "title": "Norwegian Wood",
+      "author": "Haruki Murakami",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713542603l/11297._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1713542603l/11297.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/11297"
+    },
+    {
+      "id": "6442769",
+      "title": "Paper Towns",
+      "author": "John Green",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1349013610l/6442769._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1349013610l/6442769.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/6442769"
+    },
+    {
+      "id": "41899",
+      "title": "Fantastic Beasts and Where to Find Them",
+      "author": "Newt Scamander",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1303738520l/41899._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1303738520l/41899.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/41899"
+    },
+    {
+      "id": "3",
+      "title": "Harry Potter and the Sorcerer's Stone",
+      "series": "Harry Potter, #1",
+      "author": "J.K. Rowling",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474154022l/3._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474154022l/3.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/3"
+    },
+    {
+      "id": "15881",
+      "title": "Harry Potter and the Chamber of Secrets",
+      "series": "Harry Potter, #2",
+      "author": "J.K. Rowling",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474169725l/15881._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1474169725l/15881.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/15881"
+    },
+    {
+      "id": "7237550",
+      "title": "氷菓 [Hyouka]",
+      "author": "Honobu Yonezawa",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1343915032l/7237550._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1343915032l/7237550.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/7237550"
+    },
+    {
+      "id": "43587006",
+      "title": "The Kudryavka Sequence",
+      "author": "Honobu Yonezawa",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1547624988l/43587006._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1547624988l/43587006.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/43587006"
+    },
+    {
+      "id": "39997626",
+      "title": "Credit Roll of The Fool",
+      "author": "Honobu Yonezawa",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1525076081l/39997626._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1525076081l/39997626.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/39997626"
+    },
+    {
+      "id": "9547888",
+      "title": "Attached: The New Science of Adult Attachment and How It Can Help You Find—and Keep—Love",
+      "author": "Amir Levine",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1311705552l/9547888._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1311705552l/9547888.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/9547888"
+    },
+    {
+      "id": "54644237",
+      "title": "Approximating The Distance Between Two People",
+      "author": "Honobu Yonezawa",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1595864782l/54644237._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1595864782l/54644237.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/54644237"
+    },
+    {
+      "id": "10803121",
+      "title": "The Alloy of Law",
+      "series": "Mistborn, #4",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442889632l/10803121._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442889632l/10803121.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/10803121"
+    },
+    {
+      "id": "10433999",
+      "title": "Tôi Thấy Hoa Vàng Trên Cỏ Xanh",
+      "author": "Nguyễn Nhật Ánh",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1545314990l/10433999._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1545314990l/10433999.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/10433999"
+    },
+    {
+      "id": "17332218",
+      "title": "Words of Radiance",
+      "series": "The Stormlight Archive, #2",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1728768241l/17332218._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1728768241l/17332218.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/17332218"
+    },
+    {
+      "id": "11870085",
+      "title": "The Fault in Our Stars",
+      "author": "John Green",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1660273739l/11870085._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1660273739l/11870085.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/11870085"
+    },
+    {
+      "id": "46256993",
+      "title": "The Doll That Took A Detour",
+      "author": "Honobu Yonezawa",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1560239159l/46256993._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1560239159l/46256993.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/46256993"
+    },
+    {
+      "id": "13578175",
+      "title": "The Emperor's Soul",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659906200l/13578175._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659906200l/13578175.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/13578175"
+    },
+    {
+      "id": "16065004",
+      "title": "Shadows of Self",
+      "series": "Mistborn, #5",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659900268l/16065004._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659900268l/16065004.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/16065004"
+    },
+    {
+      "id": "49021976",
+      "title": "Rhythm of War",
+      "series": "The Stormlight Archive, #4",
+      "author": "Brandon Sanderson",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1599911216l/49021976._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1599911216l/49021976.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/49021976"
+    },
+    {
+      "id": "18739426",
+      "title": "The Bands of Mourning",
+      "series": "Mistborn, #6",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1730639847l/18739426._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1730639847l/18739426.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/18739426"
+    },
+    {
+      "id": "28698036",
+      "title": "Secret History",
+      "series": "Mistborn, #3.5",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659766387l/28698036._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1659766387l/28698036.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/28698036"
+    },
+    {
+      "id": "30142139",
+      "title": "Nemesis",
+      "series": "Project Nemesis, #1",
+      "author": "Brendan Reichs",
+      "rating": 2,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1470340950l/30142139._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1470340950l/30142139.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/30142139"
+    },
+    {
+      "id": "34703445",
+      "title": "Edgedancer",
+      "series": "The Stormlight Archive, #2.5",
+      "author": "Brandon Sanderson",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1499706661l/34703445._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1499706661l/34703445.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/34703445"
+    },
+    {
+      "id": "56280663",
+      "title": "Even Though I'm Told I Now Have Wings",
+      "author": "Honobu Yonezawa",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1607966152l/56280663._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1607966152l/56280663.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/56280663"
+    },
+    {
+      "id": "54870256",
+      "title": "There Is No Antimemetics Division",
+      "author": "qntm",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1597056415l/54870256._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1597056415l/54870256.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/54870256"
+    },
+    {
+      "id": "54511226",
+      "title": "Dawnshard",
+      "series": "The Stormlight Archive, #3.5",
+      "author": "Brandon Sanderson",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673892527l/54511226._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1673892527l/54511226.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/54511226"
+    },
+    {
+      "id": "212393364",
+      "title": "Carl's Doomsday Scenario",
+      "series": "Dungeon Crawler Carl, #2",
+      "author": "Matt Dinniman",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719949673l/212393364._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1719949673l/212393364.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/212393364"
+    },
+    {
+      "id": "57945316",
+      "title": "Babel",
+      "author": "R.F. Kuang",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677361825l/57945316._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1677361825l/57945316.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/57945316"
+    },
+    {
+      "id": "62919748",
+      "title": "The Will of the Many",
+      "series": "Hierarchy, #1",
+      "author": "James Islington",
+      "rating": 5,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777221467l/62919748._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1777221467l/62919748.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/62919748"
+    },
+    {
+      "id": "218671839",
+      "title": "Strange Houses",
+      "series": "The Strange Series, #2",
+      "author": "Uketsu",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734077733l/218671839._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1734077733l/218671839.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/218671839"
+    },
+    {
+      "id": "60531406",
+      "title": "Tress of the Emerald Sea",
+      "series": "Hoid's Travails, #1",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1672574587l/60531406._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1672574587l/60531406.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/60531406"
+    },
+    {
+      "id": "60531420",
+      "title": "The Sunlit Man",
+      "series": "Cosmere",
+      "author": "Brandon Sanderson",
+      "rating": 4,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1696146860l/60531420._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1696146860l/60531420.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/60531420"
+    },
+    {
+      "id": "183932735",
+      "title": "Autocracy, Inc.",
+      "author": "Anne Applebaum",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1711994646l/183932735._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1711994646l/183932735.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/183932735"
+    },
+    {
+      "id": "218319936",
+      "title": "The Nvidia Way: Jensen Huang and the Making of a Tech Giant",
+      "author": "Tae Kim",
+      "rating": 3,
+      "coverThumb": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725343720l/218319936._SX98_.jpg",
+      "coverUrl": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1725343720l/218319936.jpg",
+      "bookUrl": "https://www.goodreads.com/book/show/218319936"
+    }
+  ]
+}
