@@ -1,6 +1,19 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const homeHref = `${base}/`;
+const libraryHref = `${base}/library`;
+const pathname = Astro.url.pathname.replace(/\/$/, "");
+const isLibrary = pathname === libraryHref;
+---
+
 <header class="site-header">
-  <span class="site-name">Phan Anh Duong</span>
-  <nav class="nav-links" aria-label="Profiles">
+  <a href={homeHref} class="site-name">Phan Anh Duong</a>
+  <nav class="nav-links" aria-label="Navigation">
+    <a
+      href={libraryHref}
+      class:list={[{ active: isLibrary }]}
+      aria-current={isLibrary ? "page" : undefined}>Library</a
+    >
     <a href="https://github.com/menamerai" target="_blank" rel="noreferrer">GitHub</a>
     <a
       href="https://scholar.google.com/citations?user=LSGBjPoAAAAJ&hl=en"
@@ -46,5 +59,17 @@
     letter-spacing: 0.04em;
     color: var(--ink-secondary);
     white-space: nowrap;
+    transition: color 120ms ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--ink-primary);
+  }
+
+  .nav-links a.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ink-tertiary);
   }
 </style>

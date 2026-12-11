@@ -1,0 +1,1222 @@
+---
+import type { Book } from "../lib/goodreads";
+
+interface Props {
+  id: string;
+  label: string;
+  books: Book[];
+  showRating?: boolean;
+  showCatalogue?: boolean;
+  metaTag?: string;
+}
+
+const { id, label, books, showRating = false, showCatalogue = false, metaTag = "" } = Astro.props;
+
+const total = books.length;
+const formatIndex = (i: number) => String(i + 1).padStart(2, "0");
+const formatStars = (rating: number) =>
+  rating > 0 ? "★".repeat(rating) + "☆".repeat(5 - rating) : "";
+
+const initialBook = books[0];
+const prevBook = total > 1 ? books[total - 1] : null;
+const nextBook = total > 1 ? books[1] : null;
+---
+
+<section
+  class="shelf-section"
+  data-shelf-root={id}
+  data-show-rating={showRating ? "true" : "false"}
+  data-meta-tag={metaTag}
+>
+  <div class="column">
+    <div class="shelf-head">
+      <div class="shelf-head-left">
+        <span class="section-label">{label}</span>
+        <span class="shelf-count">{String(total).padStart(2, "0")}</span>
+      </div>
+      <div class="shelf-head-right">
+        <button
+          type="button"
+          class="mono-btn"
+          data-action="toggle-tint"
+          aria-pressed="false"
+          title="Toggle monochrome or subtle cover tint"
+        >
+          [ Mono ]
+        </button>
+        {
+          showCatalogue && (
+            <button
+              type="button"
+              class="mono-btn"
+              data-action="toggle-catalogue"
+              aria-expanded="false"
+            >
+              [ Full Catalogue ]
+            </button>
+          )
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Stripe Press Shelf View -->
+  <div class="shelf-view" data-shelf-view>
+    <!-- Editorial Serif Title Marquee -->
+    <div class="title-strip" aria-live="polite">
+      <div class="title-track">
+        <div class="title-slot title-slot-prev">
+          {
+            prevBook && (
+              <button type="button" class="title-neighbor title-prev" data-action="prev">
+                {prevBook.title}
+              </button>
+            )
+          }
+        </div>
+        <div class="title-active-wrap">
+          <h2 class="title-active" data-active-title>{initialBook?.title ?? ""}</h2>
+          <span class="title-meta" data-active-meta>
+            {
+              showRating && initialBook?.rating
+                ? `(${initialBook.rating}/5)`
+                : metaTag
+                  ? `(${metaTag})`
+                  : ""
+            }
+          </span>
+        </div>
+        <div class="title-slot title-slot-next">
+          {
+            nextBook && (
+              <button type="button" class="title-neighbor title-next" data-action="next">
+                {nextBook.title}
+              </button>
+            )
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Full-Bleed 3D Bookshelf Stage -->
+    <div class="stage-outer" data-stage tabindex="0" aria-label={`${label} bookshelf`}>
+      <div class="stage-row">
+        <div class="spine-group spine-group-left" data-left-spines></div>
+
+        <div class="featured-book" data-featured-book>
+          <div class="book-hinge" aria-hidden="true"></div>
+          <canvas
+            class="ascii-cover"
+            data-ascii-canvas
+            aria-label={initialBook ? `Animated ASCII cover of ${initialBook.title}` : "Book cover"}
+          ></canvas>
+        </div>
+
+        <div class="spine-group spine-group-right" data-right-spines></div>
+      </div>
+    </div>
+
+    <!-- Caption & Controls aligned to 680px column -->
+    <div class="column">
+      <div class="caption-bar">
+        <div class="caption-info">
+          <span class="caption-author" data-active-author>{initialBook?.author ?? ""}</span>
+          <span class="caption-series" data-active-series hidden={!initialBook?.series}>
+            {initialBook?.series ? `· ${initialBook.series}` : ""}
+          </span>
+          {
+            showRating && (
+              <span class="caption-rating" data-active-rating hidden={!initialBook?.rating}>
+                {initialBook?.rating ? formatStars(initialBook.rating) : ""}
+              </span>
+            )
+          }
+        </div>
+
+        <div class="caption-actions">
+          <div class="pager">
+            <button type="button" class="pager-btn" data-action="prev" aria-label="Previous book">
+              ←
+            </button>
+            <span class="pager-pos" data-pager-pos>
+              01 / {String(total).padStart(2, "0")}
+            </span>
+            <button type="button" class="pager-btn" data-action="next" aria-label="Next book">
+              →
+            </button>
+          </div>
+          <a
+            class="goodreads-link"
+            data-active-link
+            href={initialBook?.bookUrl ?? "#"}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Goodreads ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Full Catalogue View (matches homepage Research list) -->
+  {
+    showCatalogue && (
+      <div class="catalogue-view column" data-catalogue-view hidden>
+        <div class="catalogue-controls">
+          <input
+            type="search"
+            class="catalogue-search"
+            data-catalogue-search
+            placeholder={`Filter ${total} books by title or author…`}
+            aria-label={`Filter ${label} books`}
+          />
+          {showRating && (
+            <div class="rating-filters" data-rating-filters>
+              <button type="button" class="filter-pill active" data-rating-filter="all">
+                All
+              </button>
+              <button type="button" class="filter-pill" data-rating-filter="5">
+                5★
+              </button>
+              <button type="button" class="filter-pill" data-rating-filter="4">
+                4★
+              </button>
+              <button type="button" class="filter-pill" data-rating-filter="3">
+                3★
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div class="catalogue-list" data-catalogue-list>
+          {books.map((book, idx) => (
+            <button
+              type="button"
+              class="catalogue-row"
+              data-catalogue-index={idx}
+              data-title={book.title.toLowerCase()}
+              data-author={book.author.toLowerCase()}
+              data-rating={String(book.rating)}
+            >
+              <span class="cat-num">{formatIndex(idx)}</span>
+              <span class="cat-body">
+                <span class="cat-title">{book.title}</span>
+                <span class="cat-author">{book.author}</span>
+              </span>
+              {showRating && (
+                <span class="cat-rating">{book.rating > 0 ? formatStars(book.rating) : "—"}</span>
+              )}
+            </button>
+          ))}
+        </div>
+        <p class="catalogue-empty" data-catalogue-empty hidden>
+          No matching books.
+        </p>
+      </div>
+    )
+  }
+
+  <script
+    type="application/json"
+    class="shelf-data"
+    set:html={JSON.stringify(books).replace(/</g, "\\u003c")}
+  />
+</section>
+
+<script>
+  import { AsciiCoverRenderer, type AsciiBookInput } from "../lib/asciiCover";
+
+  interface ShelfBook extends AsciiBookInput {
+    series?: string;
+    rating: number;
+    bookUrl: string;
+  }
+
+  const FALLBACK_SPINES: [string, string][] = [
+    ["#181511", "#12100c"],
+    ["#1d1914", "#15120e"],
+    ["#151412", "#100f0d"],
+    ["#1f1b15", "#17140f"],
+    ["#171613", "#11100e"],
+    ["#1b1712", "#14110d"],
+    ["#14120f", "#0f0e0b"],
+    ["#1c1914", "#15130f"],
+  ];
+
+  function hashBookId(id: string): number {
+    let h = 2166136261;
+    for (let i = 0; i < id.length; i++) {
+      h ^= id.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function pad2(n: number): string {
+    return String(n).padStart(2, "0");
+  }
+
+  function formatStars(rating: number): string {
+    return rating > 0 ? "★".repeat(rating) + "☆".repeat(5 - rating) : "";
+  }
+
+  function initShelf(root: HTMLElement): ShelfController | null {
+    const dataEl = root.querySelector<HTMLScriptElement>(".shelf-data");
+    if (!dataEl?.textContent) return null;
+
+    const books: ShelfBook[] = JSON.parse(dataEl.textContent);
+    if (books.length === 0) return null;
+
+    const showRating = root.dataset.showRating === "true";
+    const metaTag = root.dataset.metaTag ?? "";
+
+    const shelfView = root.querySelector<HTMLElement>("[data-shelf-view]");
+    const catalogueView = root.querySelector<HTMLElement>("[data-catalogue-view]");
+    const toggleCatalogueBtn = root.querySelector<HTMLButtonElement>(
+      '[data-action="toggle-catalogue"]'
+    );
+    const toggleTintBtn = root.querySelector<HTMLButtonElement>('[data-action="toggle-tint"]');
+
+    const prevTitleBtn = root.querySelector<HTMLButtonElement>(".title-prev");
+    const nextTitleBtn = root.querySelector<HTMLButtonElement>(".title-next");
+    const activeTitleEl = root.querySelector<HTMLElement>("[data-active-title]");
+    const activeMetaEl = root.querySelector<HTMLElement>("[data-active-meta]");
+    const activeAuthorEl = root.querySelector<HTMLElement>("[data-active-author]");
+    const activeSeriesEl = root.querySelector<HTMLElement>("[data-active-series]");
+    const activeRatingEl = root.querySelector<HTMLElement>("[data-active-rating]");
+    const activeLinkEl = root.querySelector<HTMLAnchorElement>("[data-active-link]");
+    const pagerPosEl = root.querySelector<HTMLElement>("[data-pager-pos]");
+
+    const leftSpinesEl = root.querySelector<HTMLElement>("[data-left-spines]");
+    const rightSpinesEl = root.querySelector<HTMLElement>("[data-right-spines]");
+    const stageEl = root.querySelector<HTMLElement>("[data-stage]");
+    const canvasEl = root.querySelector<HTMLCanvasElement>("[data-ascii-canvas]");
+
+    if (!canvasEl || !leftSpinesEl || !rightSpinesEl) return null;
+
+    const spineTones = new Map<string, [string, string]>();
+    let activeIndex = 0;
+    let monochrome = true;
+    let catalogueOpen = false;
+
+    const renderer = new AsciiCoverRenderer(canvasEl, {
+      onSpineTone: (bookId, bg, edge) => {
+        spineTones.set(bookId, [bg, edge]);
+        const spineBtn = root.querySelector<HTMLElement>(`.book-spine[data-book-id="${bookId}"]`);
+        if (spineBtn) {
+          spineBtn.style.setProperty("--spine-bg", bg);
+          spineBtn.style.setProperty("--spine-edge", edge);
+        }
+      },
+    });
+
+    function getTone(book: ShelfBook): [string, string] {
+      const live = spineTones.get(book.id);
+      if (live) return live;
+      return FALLBACK_SPINES[hashBookId(book.id) % FALLBACK_SPINES.length];
+    }
+
+    function wrapIndex(idx: number): number {
+      const len = books.length;
+      return ((idx % len) + len) % len;
+    }
+
+    function createSpineElement(bookIndex: number, side: "left" | "right"): HTMLButtonElement {
+      const book = books[bookIndex];
+      const [bg, edge] = getTone(book);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `book-spine book-spine-${side}`;
+      btn.dataset.bookId = book.id;
+      btn.dataset.bookIndex = String(bookIndex);
+      btn.setAttribute("aria-label", `${book.title} by ${book.author}`);
+      btn.style.setProperty("--spine-bg", bg);
+      btn.style.setProperty("--spine-edge", edge);
+
+      const face = document.createElement("span");
+      face.className = "spine-face";
+
+      const author = document.createElement("span");
+      author.className = "spine-author";
+      author.textContent = book.author;
+
+      const title = document.createElement("span");
+      title.className = "spine-title";
+      title.textContent = book.title;
+
+      const mark = document.createElement("span");
+      mark.className = "spine-mark";
+      mark.textContent = pad2(bookIndex + 1);
+
+      face.append(author, title, mark);
+
+      const sideEdge = document.createElement("span");
+      sideEdge.className = "spine-side";
+      sideEdge.setAttribute("aria-hidden", "true");
+
+      if (side === "left") {
+        btn.append(face, sideEdge);
+      } else {
+        btn.append(sideEdge, face);
+      }
+
+      btn.addEventListener("click", () => {
+        selectBook(bookIndex);
+      });
+
+      return btn;
+    }
+
+    function renderSpines(): void {
+      if (!leftSpinesEl || !rightSpinesEl) return;
+      leftSpinesEl.innerHTML = "";
+      rightSpinesEl.innerHTML = "";
+
+      const len = books.length;
+      if (len <= 1) return;
+
+      // Never duplicate books when shelf is small (e.g. 5 currently-reading books -> 2 left + 1 center + 2 right)
+      const maxPerSide = Math.min(7, Math.floor((len - 1) / 2));
+      const leftCount = maxPerSide;
+      const rightCount = Math.min(7, len - 1 - leftCount);
+
+      for (let offset = leftCount; offset >= 1; offset--) {
+        const idx = wrapIndex(activeIndex - offset);
+        leftSpinesEl.appendChild(createSpineElement(idx, "left"));
+      }
+
+      for (let offset = 1; offset <= rightCount; offset++) {
+        const idx = wrapIndex(activeIndex + offset);
+        rightSpinesEl.appendChild(createSpineElement(idx, "right"));
+      }
+    }
+
+    function selectBook(nextIdx: number): void {
+      activeIndex = wrapIndex(nextIdx);
+      const book = books[activeIndex];
+      const prevBook = books.length > 1 ? books[wrapIndex(activeIndex - 1)] : null;
+      const nextBook = books.length > 1 ? books[wrapIndex(activeIndex + 1)] : null;
+
+      if (activeTitleEl) activeTitleEl.textContent = book.title;
+      if (activeMetaEl) {
+        if (showRating && book.rating > 0) {
+          activeMetaEl.textContent = `(${book.rating}/5)`;
+        } else if (metaTag) {
+          activeMetaEl.textContent = `(${metaTag})`;
+        } else {
+          activeMetaEl.textContent = "";
+        }
+      }
+      if (prevTitleBtn && prevBook) prevTitleBtn.textContent = prevBook.title;
+      if (nextTitleBtn && nextBook) nextTitleBtn.textContent = nextBook.title;
+
+      if (activeAuthorEl) activeAuthorEl.textContent = book.author;
+      if (activeSeriesEl) {
+        activeSeriesEl.textContent = book.series ? `· ${book.series}` : "";
+        activeSeriesEl.hidden = !book.series;
+      }
+      if (activeRatingEl) {
+        activeRatingEl.textContent = book.rating > 0 ? formatStars(book.rating) : "";
+        activeRatingEl.hidden = book.rating === 0;
+      }
+      if (activeLinkEl) activeLinkEl.href = book.bookUrl;
+      if (pagerPosEl) pagerPosEl.textContent = `${pad2(activeIndex + 1)} / ${pad2(books.length)}`;
+      if (canvasEl) canvasEl.setAttribute("aria-label", `Animated ASCII cover of ${book.title}`);
+
+      renderSpines();
+
+      // Preload nearby covers so spines pick up subtle real tones and switching is instant
+      const neighbors: ShelfBook[] = [];
+      for (let d = -3; d <= 3; d++) {
+        if (d === 0) continue;
+        const nIdx = wrapIndex(activeIndex + d);
+        if (nIdx !== activeIndex) neighbors.push(books[nIdx]);
+      }
+      renderer.setBook(book, neighbors);
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-action="prev"]').forEach((btn) => {
+      btn.addEventListener("click", () => selectBook(activeIndex - 1));
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-action="next"]').forEach((btn) => {
+      btn.addEventListener("click", () => selectBook(activeIndex + 1));
+    });
+
+    if (toggleTintBtn) {
+      toggleTintBtn.addEventListener("click", () => {
+        monochrome = !monochrome;
+        renderer.setMonochrome(monochrome);
+        toggleTintBtn.textContent = monochrome ? "[ Mono ]" : "[ Tint ]";
+        toggleTintBtn.setAttribute("aria-pressed", String(!monochrome));
+      });
+    }
+
+    if (toggleCatalogueBtn && shelfView && catalogueView) {
+      toggleCatalogueBtn.addEventListener("click", () => {
+        catalogueOpen = !catalogueOpen;
+        shelfView.hidden = catalogueOpen;
+        catalogueView.hidden = !catalogueOpen;
+        if (toggleTintBtn) toggleTintBtn.hidden = catalogueOpen;
+        toggleCatalogueBtn.textContent = catalogueOpen ? "[ Shelf ]" : "[ Full Catalogue ]";
+        toggleCatalogueBtn.setAttribute("aria-expanded", String(catalogueOpen));
+        if (!catalogueOpen) {
+          requestAnimationFrame(() => renderer.resize());
+        }
+      });
+    }
+
+    // Catalogue search & rating filters
+    const searchInput = root.querySelector<HTMLInputElement>("[data-catalogue-search]");
+    const ratingPills = root.querySelectorAll<HTMLButtonElement>("[data-rating-filter]");
+    const catRows = root.querySelectorAll<HTMLButtonElement>(".catalogue-row");
+    const emptyEl = root.querySelector<HTMLElement>("[data-catalogue-empty]");
+    let selectedRatingFilter = "all";
+
+    function applyCatalogueFilter(): void {
+      const q = (searchInput?.value ?? "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      catRows.forEach((row) => {
+        const title = row.dataset.title ?? "";
+        const author = row.dataset.author ?? "";
+        const rating = row.dataset.rating ?? "0";
+        const matchesQuery = !q || title.includes(q) || author.includes(q);
+        const matchesRating = selectedRatingFilter === "all" || rating === selectedRatingFilter;
+        const show = matchesQuery && matchesRating;
+        row.hidden = !show;
+        if (show) visibleCount++;
+      });
+
+      if (emptyEl) emptyEl.hidden = visibleCount > 0;
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener("input", applyCatalogueFilter);
+    }
+
+    ratingPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        ratingPills.forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        selectedRatingFilter = pill.dataset.ratingFilter ?? "all";
+        applyCatalogueFilter();
+      });
+    });
+
+    catRows.forEach((row) => {
+      row.addEventListener("click", () => {
+        const idx = Number(row.dataset.catalogueIndex ?? "0");
+        if (catalogueOpen && shelfView && catalogueView && toggleCatalogueBtn) {
+          catalogueOpen = false;
+          shelfView.hidden = false;
+          catalogueView.hidden = true;
+          if (toggleTintBtn) toggleTintBtn.hidden = false;
+          toggleCatalogueBtn.textContent = "[ Full Catalogue ]";
+          toggleCatalogueBtn.setAttribute("aria-expanded", "false");
+        }
+        requestAnimationFrame(() => {
+          renderer.resize();
+          selectBook(idx);
+          stageEl?.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+    });
+
+    // Touch swipe support on the shelf stage
+    if (stageEl) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stageEl.addEventListener(
+        "touchstart",
+        (e) => {
+          const touch = e.touches[0];
+          if (!touch) return;
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+        },
+        { passive: true }
+      );
+
+      stageEl.addEventListener(
+        "touchend",
+        (e) => {
+          const touch = e.changedTouches[0];
+          if (!touch) return;
+          const dx = touch.clientX - touchStartX;
+          const dy = touch.clientY - touchStartY;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+            selectBook(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+          }
+        },
+        { passive: true }
+      );
+    }
+
+    selectBook(0);
+
+    return {
+      root,
+      isCatalogueOpen: () => catalogueOpen,
+      step: (delta: number) => selectBook(activeIndex + delta),
+    };
+  }
+
+  interface ShelfController {
+    root: HTMLElement;
+    isCatalogueOpen: () => boolean;
+    step: (delta: number) => void;
+  }
+
+  const controllers: ShelfController[] = [];
+  let activeShelf: ShelfController | null = null;
+
+  document.querySelectorAll<HTMLElement>("[data-shelf-root]").forEach((el) => {
+    const ctrl = initShelf(el);
+    if (!ctrl) return;
+    controllers.push(ctrl);
+    el.addEventListener("pointerenter", () => {
+      activeShelf = ctrl;
+    });
+    el.addEventListener("focusin", () => {
+      activeShelf = ctrl;
+    });
+  });
+
+  function resolveKeyboardShelf(): ShelfController | null {
+    if (activeShelf && !activeShelf.isCatalogueOpen()) {
+      const rect = activeShelf.root.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < window.innerHeight) {
+        return activeShelf;
+      }
+    }
+    const viewportMid = window.innerHeight / 2;
+    let best: ShelfController | null = null;
+    let bestDist = Infinity;
+    for (const ctrl of controllers) {
+      if (ctrl.isCatalogueOpen()) continue;
+      const rect = ctrl.root.getBoundingClientRect();
+      const mid = (rect.top + rect.bottom) / 2;
+      const dist = Math.abs(mid - viewportMid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = ctrl;
+      }
+    }
+    return best;
+  }
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const target = e.target as HTMLElement | null;
+    if (
+      target &&
+      (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)
+    ) {
+      return;
+    }
+    const ctrl = resolveKeyboardShelf();
+    if (!ctrl) return;
+    e.preventDefault();
+    ctrl.step(e.key === "ArrowRight" ? 1 : -1);
+  });
+</script>
+
+<style>
+  .shelf-section {
+    padding-bottom: 44px;
+  }
+
+  .column {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+    min-width: 0;
+  }
+
+  .shelf-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid var(--rule);
+    padding: 20px 0 18px;
+  }
+
+  .shelf-head-left {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-tertiary);
+  }
+
+  .shelf-count {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-tertiary);
+    opacity: 0.7;
+  }
+
+  .shelf-head-right {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .mono-btn {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: var(--ink-secondary);
+    transition: color 120ms ease;
+  }
+
+  .mono-btn:hover,
+  .mono-btn[aria-pressed="true"],
+  .mono-btn[aria-expanded="true"] {
+    color: var(--ink-primary);
+  }
+
+  /* ── Editorial Serif Title Marquee (Stripe Press style) ── */
+  .title-strip {
+    width: 100%;
+    overflow: hidden;
+    padding: 4px 0 22px;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      #000 10%,
+      #000 90%,
+      transparent 100%
+    );
+  }
+
+  .title-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: clamp(18px, 3vw, 44px);
+    white-space: nowrap;
+  }
+
+  .title-slot {
+    min-width: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: baseline;
+  }
+
+  .title-slot-prev {
+    justify-content: flex-end;
+  }
+
+  .title-slot-next {
+    justify-content: flex-start;
+  }
+
+  .title-active-wrap {
+    display: inline-flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+    max-width: min(74vw, 680px);
+  }
+
+  .title-active {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(22px, 3vw, 34px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    color: var(--ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .title-meta {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    color: var(--ink-tertiary);
+    padding-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .title-neighbor {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(20px, 2.7vw, 31px);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--ink-tertiary);
+    opacity: 0.56;
+    transition:
+      opacity 140ms ease,
+      color 140ms ease;
+  }
+
+  .title-neighbor:hover {
+    opacity: 0.95;
+    color: var(--ink-secondary);
+  }
+
+  /* ── 3D Stripe Press Bookshelf Stage ── */
+  .stage-outer {
+    width: 100%;
+    overflow: hidden;
+    padding: 10px 0 32px;
+    outline: none;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  }
+
+  .stage-outer:focus-visible .featured-book {
+    outline: 1px solid var(--ink-secondary);
+    outline-offset: 4px;
+  }
+
+  .stage-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+    min-height: var(--book-h, 356px);
+  }
+
+  .spine-group {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .featured-book {
+    position: relative;
+    flex-shrink: 0;
+    width: var(--cover-w, 240px);
+    height: var(--book-h, 356px);
+    background: #0a0907;
+    border: 1px solid rgba(221, 211, 188, 0.16);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+      0 22px 46px rgba(0, 0, 0, 0.72),
+      0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Subtle hardcover spine hinge crease like Stripe Press */
+  .book-hinge {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 11px;
+    width: 2px;
+    background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(221, 211, 188, 0.08) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .ascii-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Dynamically created spines */
+  .shelf-section :global(.book-spine) {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    height: var(--book-h, 356px);
+    border: none;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    color: inherit;
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  .shelf-section :global(.book-spine:hover) {
+    transform: translateY(-7px);
+  }
+
+  .shelf-section :global(.spine-face) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: var(--spine-w, 54px);
+    height: 100%;
+    padding: 14px 6px 13px;
+    background:
+      linear-gradient(
+        90deg,
+        rgba(221, 211, 188, 0.05) 0%,
+        transparent 14%,
+        transparent 86%,
+        rgba(0, 0, 0, 0.32) 100%
+      ),
+      var(--spine-bg, #181511);
+    border: 1px solid rgba(221, 211, 188, 0.13);
+    border-radius: 1px;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.5);
+    transition:
+      background-color 380ms ease,
+      border-color 160ms ease;
+  }
+
+  .shelf-section :global(.book-spine:hover .spine-face) {
+    border-color: rgba(221, 211, 188, 0.32);
+  }
+
+  /* Angled 3D cover/page side strip giving the Stripe Press depth */
+  .shelf-section :global(.spine-side) {
+    width: 12px;
+    height: calc(100% - 8px);
+    align-self: center;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        rgba(221, 211, 188, 0.04) 0px,
+        rgba(221, 211, 188, 0.04) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      var(--spine-edge, #110f0c);
+    border-top: 1px solid rgba(221, 211, 188, 0.09);
+    border-bottom: 1px solid rgba(221, 211, 188, 0.09);
+    transition: background-color 380ms ease;
+  }
+
+  .shelf-section :global(.book-spine-left .spine-side) {
+    border-right: 1px solid rgba(221, 211, 188, 0.11);
+    transform: skewY(14deg);
+    transform-origin: left center;
+  }
+
+  .shelf-section :global(.book-spine-right .spine-side) {
+    border-left: 1px solid rgba(221, 211, 188, 0.11);
+    transform: skewY(-14deg);
+    transform-origin: right center;
+  }
+
+  .shelf-section :global(.spine-author) {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    letter-spacing: 0.05em;
+    color: var(--ink-tertiary);
+    max-height: 82px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shelf-section :global(.spine-title) {
+    writing-mode: vertical-rl;
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    letter-spacing: 0.01em;
+    color: var(--ink-primary);
+    max-height: 182px;
+    margin: auto 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0.92;
+  }
+
+  .shelf-section :global(.spine-mark) {
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: var(--ink-tertiary);
+    padding-top: 7px;
+    border-top: 1px solid rgba(221, 211, 188, 0.1);
+  }
+
+  /* ── Caption & Controls Row ── */
+  .caption-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+
+  .caption-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px 10px;
+    min-width: 0;
+  }
+
+  .caption-author {
+    font-size: 14px;
+    color: var(--ink-primary);
+  }
+
+  .caption-series {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+  }
+
+  .caption-rating {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+  }
+
+  .caption-actions {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    flex-shrink: 0;
+  }
+
+  .pager {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .pager-btn {
+    border: none;
+    background: none;
+    padding: 0 2px;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-secondary);
+    transition: color 120ms ease;
+  }
+
+  .pager-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .pager-pos {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-tertiary);
+  }
+
+  .goodreads-link {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    transition: color 120ms ease;
+  }
+
+  .goodreads-link:hover {
+    color: var(--ink-primary);
+  }
+
+  /* ── Full Catalogue View ── */
+  .catalogue-view {
+    padding-top: 4px;
+  }
+
+  .catalogue-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+  }
+
+  .catalogue-search {
+    flex: 1 1 220px;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 6px 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-primary);
+    outline: none;
+    transition: border-color 120ms ease;
+  }
+
+  .catalogue-search::placeholder {
+    color: var(--ink-tertiary);
+  }
+
+  .catalogue-search:focus {
+    border-bottom-color: var(--ink-secondary);
+  }
+
+  .rating-filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .filter-pill {
+    border: none;
+    background: none;
+    padding: 2px 0;
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+    transition: color 120ms ease;
+  }
+
+  .filter-pill:hover,
+  .filter-pill.active {
+    color: var(--ink-primary);
+  }
+
+  .filter-pill.active {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ink-tertiary);
+  }
+
+  .catalogue-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catalogue-row {
+    display: grid;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    gap: 4px 12px;
+    align-items: baseline;
+    width: 100%;
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 9px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    color: inherit;
+    transition: background-color 120ms ease;
+  }
+
+  .catalogue-row[hidden] {
+    display: none;
+  }
+
+  .catalogue-row:hover {
+    background-color: var(--row-hover);
+  }
+
+  .cat-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-tertiary);
+  }
+
+  .cat-body {
+    min-width: 0;
+  }
+
+  .cat-title {
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink-primary);
+    overflow-wrap: break-word;
+  }
+
+  .catalogue-row:hover .cat-title {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--ink-tertiary);
+  }
+
+  .cat-author {
+    margin-left: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-tertiary);
+  }
+
+  .cat-rating {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-tertiary);
+    white-space: nowrap;
+  }
+
+  .catalogue-empty {
+    padding: 20px 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-tertiary);
+  }
+
+  @media (max-width: 680px) {
+    .stage-row {
+      --book-h: 292px;
+      --cover-w: 196px;
+      --spine-w: 44px;
+      gap: 10px;
+    }
+
+    .title-neighbor {
+      font-size: 18px;
+    }
+
+    .title-active {
+      font-size: 21px;
+    }
+
+    .shelf-section :global(.spine-side) {
+      width: 9px;
+    }
+
+    .shelf-section :global(.spine-title) {
+      font-size: 12px;
+      max-height: 146px;
+    }
+
+    .shelf-section :global(.spine-author) {
+      max-height: 62px;
+      font-size: 7.5px;
+    }
+
+    .cat-rating {
+      display: none;
+    }
+  }
+</style>
