@@ -17,11 +17,33 @@ export interface SampledCover {
   spineEdge: string;
 }
 
+export interface SpineCanvasBinding {
+  book: AsciiBookInput;
+  faceCanvas: HTMLCanvasElement;
+  sideCanvas: HTMLCanvasElement;
+  side: "left" | "right";
+  phaseOffset: number;
+}
+
+interface ResolvedSpineSlot {
+  binding: SpineCanvasBinding;
+  faceCtx: CanvasRenderingContext2D;
+  sideCtx: CanvasRenderingContext2D;
+  faceW: number;
+  faceH: number;
+  sideW: number;
+  sideH: number;
+  dpr: number;
+}
+
 const COLS = 48;
 const ROWS = 50;
+const SPINE_FACE_COLS = 11;
+const SPINE_SIDE_COLS = 4;
+const SPINE_ROWS = 48;
 const RAMP = " .,:;-~=+*#%@";
 const DECODE_DURATION_MS = 520;
-const FRAME_INTERVAL_MS = 34;
+const FRAME_INTERVAL_MS = 38;
 
 const sampleCache = new Map<string, SampledCover>();
 const inflightCache = new Map<string, Promise<SampledCover | null>>();
@@ -148,18 +170,18 @@ function sampleImageToGrid(img: HTMLImageElement): SampledCover {
   const avgG = tintWeight > 0 ? tintG / tintWeight : 32;
   const avgB = tintWeight > 0 ? tintB / tintWeight : 26;
 
-  const baseR = 21;
-  const baseG = 18;
-  const baseB = 14;
-  const mix = 0.14;
+  const baseR = 17;
+  const baseG = 15;
+  const baseB = 12;
+  const mix = 0.12;
 
-  const sr = Math.round(clamp(baseR * (1 - mix) + avgR * mix, 16, 44));
-  const sg = Math.round(clamp(baseG * (1 - mix) + avgG * mix, 14, 40));
-  const sb = Math.round(clamp(baseB * (1 - mix) + avgB * mix, 12, 38));
+  const sr = Math.round(clamp(baseR * (1 - mix) + avgR * mix, 13, 38));
+  const sg = Math.round(clamp(baseG * (1 - mix) + avgG * mix, 11, 35));
+  const sb = Math.round(clamp(baseB * (1 - mix) + avgB * mix, 9, 32));
 
-  const er = Math.round(clamp(sr * 0.72, 10, 32));
-  const eg = Math.round(clamp(sg * 0.72, 9, 30));
-  const eb = Math.round(clamp(sb * 0.72, 8, 28));
+  const er = Math.round(clamp(sr * 0.72, 9, 28));
+  const eg = Math.round(clamp(sg * 0.72, 8, 26));
+  const eb = Math.round(clamp(sb * 0.72, 7, 24));
 
   return {
     cols: COLS,
@@ -201,11 +223,20 @@ export function preloadCoverSample(book: AsciiBookInput): Promise<SampledCover |
   return promise;
 }
 
+function computeGlyphColor(val: number, alphaScale: number, highlightBoost = 0): string {
+  const alpha = clamp((0.16 + val * 0.84) * alphaScale + highlightBoost, 0.1, 1);
+  if (highlightBoost > 0) {
+    return `rgba(236, 228, 210, ${alpha.toFixed(2)})`;
+  }
+  return `rgba(221, 211, 188, ${alpha.toFixed(2)})`;
+}
+
 export class AsciiCoverRenderer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private currentBook: AsciiBookInput | null = null;
   private currentSample: SampledCover | null = null;
+  private spineSlots: ResolvedSpineSlot[] = [];
   private rafId: number | null = null;
   private lastFrameTime = 0;
   private decodeStart = 0;
@@ -213,7 +244,6 @@ export class AsciiCoverRenderer {
   private reducedMotion = false;
   private pointerCellX = -999;
   private pointerCellY = -999;
-  private monochromeMode = true;
   private width = 0;
   private height = 0;
   private dpr = 1;
@@ -237,7 +267,8 @@ export class AsciiCoverRenderer {
   private bindEvents(): void {
     const ro = new ResizeObserver(() => {
       this.resize();
-      this.drawFrame(performance.now());
+      this.resizeSpines();
+      this.drawAll(performance.now());
     });
     ro.observe(this.canvas);
 
@@ -268,11 +299,6 @@ export class AsciiCoverRenderer {
     });
   }
 
-  public setMonochrome(mono: boolean): void {
-    this.monochromeMode = mono;
-    this.drawFrame(performance.now());
-  }
-
   public resize(): void {
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width < 10 || rect.height < 10) return;
@@ -281,6 +307,77 @@ export class AsciiCoverRenderer {
     this.height = rect.height;
     this.canvas.width = Math.round(rect.width * this.dpr);
     this.canvas.height = Math.round(rect.height * this.dpr);
+  }
+
+  public resizeSpines(): void {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const slot of this.spineSlots) {
+      slot.dpr = dpr;
+      const fRect = slot.binding.faceCanvas.getBoundingClientRect();
+      if (fRect.width >= 4 && fRect.height >= 10) {
+        slot.faceW = fRect.width;
+        slot.faceH = fRect.height;
+        const fw = Math.round(fRect.width * dpr);
+        const fh = Math.round(fRect.height * dpr);
+        if (slot.binding.faceCanvas.width !== fw || slot.binding.faceCanvas.height !== fh) {
+          slot.binding.faceCanvas.width = fw;
+          slot.binding.faceCanvas.height = fh;
+        }
+      }
+      const sRect = slot.binding.sideCanvas.getBoundingClientRect();
+      if (sRect.width >= 4 && sRect.height >= 10) {
+        slot.sideW = sRect.width;
+        slot.sideH = sRect.height;
+        const sw = Math.round(sRect.width * dpr);
+        const sh = Math.round(sRect.height * dpr);
+        if (slot.binding.sideCanvas.width !== sw || slot.binding.sideCanvas.height !== sh) {
+          slot.binding.sideCanvas.width = sw;
+          slot.binding.sideCanvas.height = sh;
+        }
+      }
+    }
+  }
+
+  public setSpines(bindings: SpineCanvasBinding[]): void {
+    const resolved: ResolvedSpineSlot[] = [];
+    for (const binding of bindings) {
+      const faceCtx = binding.faceCanvas.getContext("2d");
+      const sideCtx = binding.sideCanvas.getContext("2d");
+      if (!faceCtx || !sideCtx) continue;
+      resolved.push({
+        binding,
+        faceCtx,
+        sideCtx,
+        faceW: 0,
+        faceH: 0,
+        sideW: 0,
+        sideH: 0,
+        dpr: Math.min(window.devicePixelRatio || 1, 2),
+      });
+    }
+    this.spineSlots = resolved;
+    this.resizeSpines();
+
+    for (const slot of this.spineSlots) {
+      const book = slot.binding.book;
+      const cached = sampleCache.get(book.id);
+      if (cached) {
+        if (this.onSpineTone) {
+          this.onSpineTone(book.id, cached.spineBg, cached.spineEdge);
+        }
+      } else {
+        preloadCoverSample(book).then((sampled) => {
+          if (!sampled) return;
+          if (this.onSpineTone) {
+            this.onSpineTone(book.id, sampled.spineBg, sampled.spineEdge);
+          }
+          this.drawAll(performance.now());
+        });
+      }
+    }
+
+    this.drawAll(performance.now());
+    this.ensureLoop();
   }
 
   public setBook(book: AsciiBookInput, neighbors: AsciiBookInput[] = []): void {
@@ -302,13 +399,12 @@ export class AsciiCoverRenderer {
         if (this.currentBook?.id === book.id) {
           this.currentSample = sampled;
           this.decodeStart = performance.now();
-          this.drawFrame(performance.now());
+          this.drawAll(performance.now());
           this.ensureLoop();
         }
       });
     }
 
-    // Quietly preload neighbors for instant switches and subtle spine tones
     for (const neighbor of neighbors) {
       preloadCoverSample(neighbor).then((sampled) => {
         if (sampled && this.onSpineTone) {
@@ -317,7 +413,7 @@ export class AsciiCoverRenderer {
       });
     }
 
-    this.drawFrame(performance.now());
+    this.drawAll(performance.now());
     this.ensureLoop();
   }
 
@@ -331,7 +427,7 @@ export class AsciiCoverRenderer {
       }
       if (now - this.lastFrameTime >= FRAME_INTERVAL_MS) {
         this.lastFrameTime = now;
-        this.drawFrame(now);
+        this.drawAll(now);
       }
       this.rafId = requestAnimationFrame(tick);
     };
@@ -343,6 +439,11 @@ export class AsciiCoverRenderer {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
     }
+  }
+
+  private drawAll(now: number): void {
+    this.drawFeaturedFrame(now);
+    this.drawSpineFrames(now);
   }
 
   private drawFallback(now: number): void {
@@ -388,14 +489,13 @@ export class AsciiCoverRenderer {
     }
   }
 
-  private drawFrame(now: number): void {
+  private drawFeaturedFrame(now: number): void {
     if (this.width < 10 || this.height < 10) return;
 
     const ctx = this.ctx;
     ctx.save();
     ctx.scale(this.dpr, this.dpr);
 
-    // Slightly deeper obsidian cover substrate
     ctx.fillStyle = "#0a0907";
     ctx.fillRect(0, 0, this.width, this.height);
 
@@ -473,38 +573,138 @@ export class AsciiCoverRenderer {
 
         const charIndex = Math.round(val * rampMax);
         if (charIndex <= 0) continue;
-        const ch = RAMP[charIndex];
 
-        if (this.monochromeMode) {
-          // Pure warm editorial parchment monochrome matching site palette (#ddd3bc)
-          const alpha = clamp(0.16 + val * 0.84, 0.16, 1);
-          if (inSweepBand) {
-            ctx.fillStyle = `rgba(236, 228, 210, ${Math.min(1, alpha + 0.18).toFixed(2)})`;
-          } else {
-            ctx.fillStyle = `rgba(221, 211, 188, ${alpha.toFixed(2)})`;
-          }
-        } else {
-          // Warm cover-pigment tint blended with parchment ink
-          const sr = sample.r[idx];
-          const sg = sample.g[idx];
-          const sb = sample.b[idx];
-          const peak = Math.max(sr, sg, sb, 1);
-          const lift = Math.min(2.2, 230 / peak);
-          const lr = Math.min(255, sr * lift);
-          const lg = Math.min(255, sg * lift);
-          const lb = Math.min(255, sb * lift);
-          const mix = 0.7;
-          const cr = Math.round(221 * (1 - mix) + lr * mix);
-          const cg = Math.round(211 * (1 - mix) + lg * mix);
-          const cb = Math.round(188 * (1 - mix) + lb * mix);
-          const alpha = clamp(0.24 + val * 0.76, 0.24, 1);
-          ctx.fillStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(2)})`;
-        }
-
-        ctx.fillText(ch, px, py);
+        ctx.fillStyle = computeGlyphColor(val, 1, inSweepBand ? 0.18 : 0);
+        ctx.fillText(RAMP[charIndex], px, py);
       }
     }
 
     ctx.restore();
+  }
+
+  private drawSpineSlice(
+    ctx: CanvasRenderingContext2D,
+    w: number,
+    h: number,
+    dpr: number,
+    sample: SampledCover | null,
+    gridCols: number,
+    srcStartCol: number,
+    srcEndCol: number,
+    t: number,
+    phaseOffset: number,
+    alphaScale: number
+  ): void {
+    if (w < 4 || h < 10) return;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, w, h);
+
+    const padX = gridCols <= 4 ? 1 : 3;
+    const padY = 6;
+    const innerW = Math.max(w - padX * 2, 2);
+    const innerH = Math.max(h - padY * 2, 10);
+    const cellW = innerW / gridCols;
+    const cellH = innerH / SPINE_ROWS;
+    const fontSize = Math.max(5.5, Math.min(cellH * 0.96, cellW * 1.65));
+
+    ctx.font = `500 ${fontSize}px "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    if (!sample) {
+      // Subtle animated stipple while cover image loads
+      for (let y = 0; y < SPINE_ROWS; y += 2) {
+        const py = padY + (y + 0.5) * cellH;
+        for (let x = 0; x < gridCols; x += 2) {
+          const wave = Math.sin(x * 0.5 + y * 0.25 + t * 1.4 + phaseOffset);
+          if (wave > 0.2) {
+            ctx.fillStyle = `rgba(221, 211, 188, ${(0.08 + wave * 0.12).toFixed(2)})`;
+            ctx.fillText(wave > 0.7 ? ":" : ".", padX + (x + 0.5) * cellW, py);
+          }
+        }
+      }
+      ctx.restore();
+      return;
+    }
+
+    const rampMax = RAMP.length - 1;
+    const srcSpan = Math.max(srcEndCol - srcStartCol, 1);
+
+    for (let y = 0; y < SPINE_ROWS; y++) {
+      const py = padY + (y + 0.5) * cellH;
+      const srcY = Math.min(sample.rows - 1, Math.floor((y / SPINE_ROWS) * sample.rows));
+
+      for (let x = 0; x < gridCols; x++) {
+        const px = padX + (x + 0.5) * cellW;
+        const srcX = Math.min(
+          sample.cols - 1,
+          srcStartCol + Math.floor(((x + 0.5) / gridCols) * srcSpan)
+        );
+        const idx = srcY * sample.cols + srcX;
+        const base = sample.lum[idx];
+
+        let val = base;
+        if (!this.reducedMotion && base > 0.08) {
+          const wave =
+            Math.sin(srcX * 0.22 + t * 1.05 + phaseOffset) *
+              Math.cos(srcY * 0.16 - t * 0.72 + phaseOffset * 0.5) +
+            0.35 * Math.sin((srcX + srcY) * 0.12 - t * 0.5);
+          val = clamp(base + wave * 0.055, 0, 1);
+        }
+
+        const charIndex = Math.round(val * rampMax);
+        if (charIndex <= 0) continue;
+
+        ctx.fillStyle = computeGlyphColor(val, alphaScale);
+        ctx.fillText(RAMP[charIndex], px, py);
+      }
+    }
+
+    ctx.restore();
+  }
+
+  private drawSpineFrames(now: number): void {
+    if (this.spineSlots.length === 0) return;
+
+    const t = this.reducedMotion ? 0 : now * 0.001;
+
+    for (const slot of this.spineSlots) {
+      if (slot.faceW < 4 || slot.sideW < 4) {
+        this.resizeSpines();
+      }
+      const sample = sampleCache.get(slot.binding.book.id) ?? null;
+      const { side, phaseOffset } = slot.binding;
+
+      // Spine face displays center artwork of the cover; angled 3D side wraps the adjacent cover edge
+      this.drawSpineSlice(
+        slot.faceCtx,
+        slot.faceW,
+        slot.faceH,
+        slot.dpr,
+        sample,
+        SPINE_FACE_COLS,
+        12,
+        36,
+        t,
+        phaseOffset,
+        0.72
+      );
+
+      this.drawSpineSlice(
+        slot.sideCtx,
+        slot.sideW,
+        slot.sideH,
+        slot.dpr,
+        sample,
+        SPINE_SIDE_COLS,
+        side === "left" ? 36 : 2,
+        side === "left" ? 47 : 13,
+        t,
+        phaseOffset + 0.35,
+        0.82
+      );
+    }
   }
 }

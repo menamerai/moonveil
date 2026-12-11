@@ -8,41 +8,19 @@ import { fetchGoodreadsLibrary } from "../lib/goodreads";
 const library = await fetchGoodreadsLibrary();
 ---
 
-<BaseLayout
-  title="Library — Phan Anh Duong"
-  description="Books currently reading and read, pulled from Goodreads."
->
+<BaseLayout title="Library — Phan Anh Duong" description="Books I'm reading and have read.">
   <div class="page">
     <div class="column">
       <Nav />
       <header class="hero">
         <h1>Library</h1>
-        <p>
-          Books I'm reading and have read, pulled from
-          <a class="inline-link" href={library.profileUrl} target="_blank" rel="noreferrer"
-            >Goodreads</a
-          >. Click any spine or use arrow keys to browse.
-        </p>
+        <p>Books I'm reading and have read.</p>
       </header>
     </div>
 
     <main>
-      <BookShelf
-        id="reading"
-        label="Currently Reading"
-        books={library.reading}
-        showRating={false}
-        showCatalogue={false}
-        metaTag="Reading"
-      />
-
-      <BookShelf
-        id="read"
-        label="Read"
-        books={library.read}
-        showRating={true}
-        showCatalogue={true}
-      />
+      <BookShelf id="reading" label="Currently Reading" books={library.reading} />
+      <BookShelf id="read" label="Read" books={library.read} />
     </main>
 
     <div class="column">
@@ -83,17 +61,5 @@ const library = await fetchGoodreadsLibrary();
     font-size: 15px;
     line-height: 1.6;
     color: var(--ink-secondary);
-  }
-
-  .inline-link {
-    color: var(--ink-primary);
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--ink-tertiary);
-    transition: text-decoration-color 120ms ease;
-  }
-
-  .inline-link:hover {
-    text-decoration-color: var(--ink-primary);
   }
 </style>
